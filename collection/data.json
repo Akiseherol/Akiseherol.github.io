@@ -905,18 +905,6 @@
           }
         },
         {
-          "name": "【时钟】时钟 伽耶（未使用）",
-          "link": "/collection/goods/buy_r23120803561",
-          "img": "https://img.fortune-arterial.com/buyee/R23120803561_01.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          },
-          "star": true
-        },
-        {
           "name": "【镜子】不锈钢卡片镜 全员集合（JIPANG 景品）",
           "link": "/collection/goods/card_mirror_all",
           "img": "/news/archive/august-soft.com/goods/pic/goods109a.jpg",
@@ -3648,18 +3636,6 @@
           }
         },
         {
-          "name": "【复制原画】べっかんこう 签名复制原画 X-RATED（2021 新春）",
-          "img": "https://img.fortune-arterial.com/goods/local/v_g_xrated.jpg",
-          "owned": true,
-          "link": "/collection/goods/v_goods_004",
-          "star": true,
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "z": 1
-          }
-        },
-        {
           "name": "【文件夹】阳菜&奏（C77 套装）",
           "link": "/collection/goods/sy_994901232",
           "img": "/img/suruga/994901232.jpg",
@@ -3745,6 +3721,18 @@
             "x": 45,
             "y": 100,
             "z": 1.72
+          }
+        },
+        {
+          "name": "【复制原画】べっかんこう 签名复制原画 X-RATED（2021 新春）",
+          "img": "https://img.fortune-arterial.com/goods/local/v_g_xrated.jpg",
+          "owned": true,
+          "link": "/collection/goods/v_goods_004",
+          "star": true,
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "z": 1
           }
         },
         {
@@ -5217,19 +5205,13 @@
           "name": "【插画卡】抱枕现场购买特典长卡 瑛里华②（视频截图，待补充）",
           "img": "https://img.fortune-arterial.com/postcards/local/v_p_pil3.jpg",
           "owned": true,
-          "link": "/collection/goods/v_card_017"
-        },
-        {
-          "name": "【相卡】瑛里华",
-          "img": "https://img.fortune-arterial.com/postcards/local/v_pc_1145.jpg",
-          "owned": true,
+          "link": "/collection/goods/v_card_017",
           "crop": {
-            "x": 0,
-            "y": 21,
-            "z": 1
-          },
-          "star": true,
-          "link": "/collection/goods/v_card_021"
+            "x": 50,
+            "y": 50,
+            "z": 1,
+            "r": 90
+          }
         },
         {
           "name": "【插画卡】儿玉树 特典插画明信片 瑛里华&孝平",
@@ -5284,6 +5266,18 @@
             "y": 50,
             "z": 1
           }
+        },
+        {
+          "name": "【相卡】瑛里华",
+          "img": "https://img.fortune-arterial.com/postcards/local/v_pc_1145.jpg",
+          "owned": true,
+          "crop": {
+            "x": 0,
+            "y": 21,
+            "z": 1
+          },
+          "star": true,
+          "link": "/collection/goods/v_card_021"
         },
         {
           "name": "【相卡】桐叶",
@@ -6564,6 +6558,17 @@
           }
         },
         {
+          "name": "【电话卡】瑛里华（Comptiq 2008年3月号抽奖）",
+          "link": "/collection/goods/fj_z723276810",
+          "img": "https://img.fortune-arterial.com/telecard/fromjapan/z723276810_1.jpg",
+          "owned": false,
+          "crop": {
+            "x": 0,
+            "y": 13.4,
+            "z": 1
+          }
+        },
+        {
           "name": "【图书卡】奏&阳菜（泳装）",
           "link": "/collection/goods/buy_r24100402708_3",
           "img": "https://img.fortune-arterial.com/buyee/R24100402708_03.jpg",
@@ -6618,17 +6623,6 @@
             "z": 1
           },
           "star": true
-        },
-        {
-          "name": "【电话卡】瑛里华（Comptiq 2008年3月号抽奖）",
-          "link": "/collection/goods/fj_z723276810",
-          "img": "https://img.fortune-arterial.com/telecard/fromjapan/z723276810_1.jpg",
-          "owned": false,
-          "crop": {
-            "x": 0,
-            "y": 13.4,
-            "z": 1
-          }
         },
         {
           "name": "【QUO卡】QUO 卡 瑛里华（C75）",
@@ -7032,7 +7026,8 @@
             "x": 3.6,
             "y": 0.3,
             "z": 2.1
-          }
+          },
+          "star": true
         },
         {
           "name": "【卡盒】卡组盒 SP 白",
@@ -8456,7 +8451,7 @@
           "name": "【同人本】FORTUNE ARTERIAL FANBOOK",
           "link": "/collection/doujin/sy_zhore52226",
           "img": "/img/suruga/zhore52226.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
@@ -8695,6 +8690,17 @@
           }
         },
         {
+          "name": "【同人本】それは愉快な学園生活 2（视频截图，待补充）",
+          "img": "https://img.fortune-arterial.com/doujin/local/v_dj_1154.jpg",
+          "owned": true,
+          "link": "/collection/doujin/v_doujin_008",
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
           "name": "【同人本】きせかえ伽耶さま ぷらす!",
           "link": "/collection/doujin/sy_zhore12833",
           "img": "/img/suruga/zhore12833.jpg",
@@ -8797,7 +8803,7 @@
           "name": "【同人本】TEA PARTY",
           "link": "/collection/doujin/sy_zhore59927",
           "img": "/img/suruga/zhore59927.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
@@ -9039,7 +9045,7 @@
           "name": "【同人本】Little-bit 02",
           "link": "/collection/doujin/sy_zhore37358",
           "img": "/img/suruga/zhore37358.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
@@ -9407,7 +9413,7 @@
           "name": "【同人本】【R18】桐葉アテリアル",
           "link": "/collection/doujin/sy_zhoi13558",
           "img": "/img/suruga/zhoi13558.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
@@ -9770,7 +9776,7 @@
           "name": "【同人本】PASTEL WING (如月みっく) しろいろのえほん+",
           "link": "/collection/doujin/md_1354626896",
           "img": "/img/mandarake/m1354626896.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
@@ -9781,7 +9787,7 @@
           "name": "【同人本】【R18】PASTEL WING 如月みっく こんいろのえほん3 -Love SunShine-",
           "link": "/collection/doujin/md_1027081587",
           "img": "/img/mandarake/m1027081587.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
@@ -9899,7 +9905,7 @@
           "name": "【同人本】【R18】あじのり (さとうきみあつ) FA STYLE 04",
           "link": "/collection/doujin/md_1088552243",
           "img": "/img/mandarake/m1088552243.jpg",
-          "owned": false,
+          "owned": true,
           "r18": true,
           "crop": {
             "x": 50,
@@ -10017,7 +10023,13 @@
           "name": "【同人本】瑛里华 Q版群像封面（视频截图，待补充）",
           "img": "https://img.fortune-arterial.com/doujin/local/v_dj_1601.jpg",
           "owned": true,
-          "link": "/collection/doujin/v_doujin_004"
+          "link": "/collection/doujin/v_doujin_004",
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1,
+            "r": 270
+          }
         },
         {
           "name": "【同人本】FORTUNE ARTERIAL FanBook PRECIOUS TIME（视频截图，待补充）",
@@ -10084,7 +10096,13 @@
           "img": "https://img.fortune-arterial.com/doujin/local/v_dj_1596.jpg",
           "owned": true,
           "r18": true,
-          "link": "/collection/doujin/v_doujin_007"
+          "link": "/collection/doujin/v_doujin_007",
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1,
+            "r": 270
+          }
         },
         {
           "name": "【同人本】ふぁ。（みつてん，复印本）",
@@ -10228,10 +10246,10 @@
           "name": "【抱枕套】【R18】えりりん抱枕套 / PASTEL WING",
           "link": "/collection/doujin/md_1265618795",
           "img": "/img/mandarake/m1265618795.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
-            "x": 50,
-            "y": 0,
+            "x": 100,
+            "y": 92.4,
             "z": 1
           },
           "r18": true
@@ -10253,8 +10271,8 @@
           "img": "/img/mandarake/m1166275837.jpg",
           "owned": false,
           "crop": {
-            "x": 50,
-            "y": 0,
+            "x": 100,
+            "y": 92.7,
             "z": 1
           }
         },
@@ -10280,6 +10298,18 @@
           "name": "【画板】角色画板 伽耶",
           "link": "/collection/goods/buy_m25111713123",
           "img": "https://img.fortune-arterial.com/buyee/M25111713123_01.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          },
+          "star": true
+        },
+        {
+          "name": "【时钟】时钟 伽耶（未使用）",
+          "link": "/collection/goods/buy_r23120803561",
+          "img": "https://img.fortune-arterial.com/buyee/R23120803561_01.jpg",
           "owned": true,
           "crop": {
             "x": 50,
