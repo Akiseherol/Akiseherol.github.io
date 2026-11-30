@@ -1,0 +1,2 @@
+const queries = ["a[href='http:\/\/worldcosplay.net\/']","a[href='https:\/\/worldcosplay.net\/']"]; document.addEventListener('DOMContentLoaded', (evt) => { for (const q of queries) { document.querySelectorAll(q).forEach((e) => { const span = document.createElement('span'); span.innerHTML = e.innerHTML; e.replaceWith(span); }); }
+});

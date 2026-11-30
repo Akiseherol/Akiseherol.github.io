@@ -4152,6 +4152,17 @@
             "y": 50,
             "z": 1
           }
+        },
+        {
+          "name": "【贴纸】TECH GIAN 2007年6月号付录 特制贴纸",
+          "link": "/collection/goods/fj_c1248004751",
+          "img": "https://img.fortune-arterial.com/goods/fromjapan/c1248004751_1.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
         }
       ]
     },
@@ -5292,12 +5303,6 @@
           "link": "/collection/goods/v_card_020"
         },
         {
-          "name": "【相卡】白&瑛里华",
-          "img": "https://img.fortune-arterial.com/postcards/local/v_pc_1153.jpg",
-          "owned": true,
-          "link": "/collection/goods/v_card_022"
-        },
-        {
           "name": "【相卡】桐叶",
           "img": "https://img.fortune-arterial.com/postcards/local/v_pc_1161.jpg",
           "owned": true,
@@ -5533,6 +5538,139 @@
           "name": "【相卡】Gamers 特典相片",
           "link": "/collection/goods/buy_r26061202525",
           "img": "https://img.fortune-arterial.com/buyee/R26061202525_01.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【相卡】奏&阳菜（角色歌集 2 Project B animate 特典）",
+          "link": "/collection/goods/at_charasong2_animate",
+          "img": "https://img.fortune-arterial.com/postcards/animatetimes/1280717993_2_1.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          },
+          "star": true
+        },
+        {
+          "name": "【相卡】桐叶&白（角色歌集 2 Project B Gamers 特典）",
+          "link": "/collection/goods/at_charasong2_gamers",
+          "img": "https://img.fortune-arterial.com/postcards/animatetimes/1280717993_2_2.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【年历卡】P-O-P 口袋年历卡 2010（C77 会场特典）",
+          "link": "/collection/goods/pop_c77_calendar",
+          "img": "https://img.fortune-arterial.com/postcards/shotmusic/pop_tokuten_img01.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【封面】P-O-P 瑛里华替换封面（预约特典）",
+          "link": "/collection/goods/pop_erika_jacket",
+          "img": "https://img.fortune-arterial.com/postcards/shotmusic/pop_erika_jacket_1200.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】瑛里华①（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc1",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_1.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】瑛里华②（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc2",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_2.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】桐叶（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc3",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_3.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】白&雪丸（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc4",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_4.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】白（修女服）①（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc5",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_5.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】白（修女服）②（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc6",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_6.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】奏&阳菜（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc7",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_7.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【明信片】阳菜（电击 G's/电击姬 非卖品）",
+          "link": "/collection/goods/gs_hime_pc8",
+          "img": "https://img.fortune-arterial.com/postcards/gs_hime/gs_hime_8.jpg",
           "owned": true,
           "crop": {
             "x": 50,
@@ -7134,6 +7272,17 @@
           "link": "/collection/goods/buy_r24041801163",
           "img": "https://img.fortune-arterial.com/buyee/R24041801163_01.jpg",
           "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【卡牌】ChaosTCG 付录 PR 卡未开封套装（奏、瑛里华、OS:オーガスト 1.00）",
+          "link": "/collection/goods/fj_m24142609501",
+          "img": "https://img.fortune-arterial.com/tcg/fromjapan/m24142609501_1.jpg",
+          "owned": false,
           "crop": {
             "x": 50,
             "y": 50,
