@@ -27,7 +27,7 @@
 <meta property="og:description" content="&#x2F;* 1. 让主面板正常显示 *&#x2F; .mfc-main-board {    display: block !important;  }  &#x2F;* 2. ✨ 在这里加上顶部外边距，把整个大卡片区域往下顶 *&#x2F; .mfc-container {   margin-top: 80px !important;  }  &#x2F;* 3. 分类标题栏可以点击展开 &#x2F; 收起 *&#x2F; .mfc-header { cur">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-28T15:47:53.982Z">
+<meta property="article:modified_time" content="2026-11-30T14:13:47.223Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -500,6 +500,13 @@
   });
   fetch('/collection/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
     root.classList.toggle('show-r18', showR18);
+    // 每个子分类（名字开头同一个【xx】的连续一段）里，已收藏的在前、未收藏的放到这一段最后，段内原有顺序不变
+    data.sections.forEach(function (s) {
+      var out = [], run = [], tag = null;
+      function flush() { out = out.concat(run.filter(function (i) { return i.owned; }), run.filter(function (i) { return !i.owned; })); run = []; }
+      s.items.forEach(function (i) { var t = (/^【([^】]*)】/.exec(i.name) || [])[1] || ''; if (t !== tag) { flush(); tag = t; } run.push(i); });
+      flush(); s.items = out;
+    });
     var all = 0, mine = 0;
     // 「未发售」那一栏是开发中止、根本买不到的东西，不算进藏品总数
     data.sections.forEach(function (s) { if (s.key === 'unreleased') return; all += s.items.length; mine += s.items.filter(function (i) { return i.owned; }).length; });
