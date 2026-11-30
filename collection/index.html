@@ -27,7 +27,7 @@
 <meta property="og:description" content="&#x2F;* 1. 让主面板正常显示 *&#x2F; .mfc-main-board {    display: block !important;  }  &#x2F;* 2. ✨ 在这里加上顶部外边距，把整个大卡片区域往下顶 *&#x2F; .mfc-container {   margin-top: 80px !important;  }  &#x2F;* 3. 分类标题栏可以点击展开 &#x2F; 收起 *&#x2F; .mfc-header { cur">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-30T14:13:47.223Z">
+<meta property="article:modified_time" content="2026-11-30T22:38:04.607Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -498,6 +498,76 @@
     if (block.classList.contains('collapsed')) closed[key] = 1; else delete closed[key];
     try { localStorage.setItem('fa-collapsed', JSON.stringify(closed)); } catch (e) {}
   });
+  // 悬停预览：鼠标停在格子上，旁边弹出大图 + 名字 + 收藏状态 + 单品页里填了的几项（发售时间、价格…）
+  // 只在有鼠标的设备上启用（手机点一下就直接进单品页）
+  var peekItems = [], peekInfo = {};
+  var PEEK_KEYS = ['发售时间', '收藏指数', '收藏难度', '二手指导价格']; // 小图卡只显示这几项
+  var PEEK_LABEL = { '二手指导价格': '参考价格' }; // 小图卡里显示的名字
+  function initPeek() {
+    if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var box = document.createElement('div'); box.id = 'mfc-peek'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box);
+    var cur = null, timer = null, sy = 0;
+    // 卡片只放在格子右边的空白处，不盖住任何格子：空白宽就最大 340px，窄了就跟着缩小；
+    // 窄到 140px 以下只显示图片（.mini），不到 80px 就不显示
+    function place(a) {
+      var g = a.closest('.mfc-grid'), r = a.getBoundingClientRect(), edge = 0;
+      [].forEach.call(g.children, function (c) { var cr = c.getBoundingClientRect(); if (cr.width && cr.right > edge) edge = cr.right; });
+      // 内容框（#board）右边的空白够宽就放在那里；不够宽才退到格子右边（会压在内容框的空边上，但不盖格子）
+      var bd = document.getElementById('board'), br = bd ? bd.getBoundingClientRect().right : edge;
+      if (innerWidth - br - 24 >= 200) edge = br;
+      var room = innerWidth - edge - 24;
+      if (room < 80) { box.classList.add('off'); return; }
+      var w = Math.min(340, room);
+      box.classList.remove('off'); box.classList.toggle('mini', w < 140);
+      if (box.offsetWidth !== w) { box.style.width = w + 'px'; box.style.setProperty('--pk', w + 'px'); }
+      var x = edge + 12 + (room - w) / 2;
+      var h = box.offsetHeight, y = r.top + r.height / 2 - h / 2; y = Math.max(8, Math.min(innerHeight - h - 8, y));
+      box.style.left = x + 'px'; box.style.top = y + 'px';
+    }
+    function lines(i) {
+      var got = peekInfo[i.link];
+      if (!got) return '';
+      return got.length ? '<ul>' + got.map(function (l) { return '<li><b>' + esc(PEEK_LABEL[l[0]] || l[0]) + '</b>' + esc(l[1]) + '</li>'; }).join('') + '</ul>' : '';
+    }
+    function fill(i) {
+      var st = i._unrel ? '未发售' : i.owned ? '已收藏' : '未收藏';
+      var hide = i.r18 && !root.classList.contains('show-r18');
+      box.className = (i._unrel ? 'unrel' : i.owned ? 'own' : 'miss') + (hide ? ' r18' : '') + (box.classList.contains('show') ? ' show' : '') + (box.classList.contains('mini') ? ' mini' : '') + (box.classList.contains('off') ? ' off' : '');
+      box.innerHTML = '<div class="pk-img"><img src="' + esc(thumb(i.img)) + '" referrerpolicy="no-referrer" alt=""></div>' +
+        '<div class="pk-txt"><div class="pk-name">' + esc(i.name) + '</div>' +
+        '<div class="pk-meta"><span class="pk-st">' + st + '</span>' + (i.star ? '<span class="pk-star">★ 珍藏</span>' : '') + '<span class="pk-sec">' + esc(i._sec) + '</span></div>' +
+        lines(i) + '</div>';
+      var img = box.querySelector('img'); img.onload = function () { if (cur) place(cur); };
+    }
+    function load(i) {
+      if (!i.link || peekInfo[i.link]) return;
+      peekInfo[i.link] = [];
+      fetch(i.link + '/').then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html'), out = [];
+        [].forEach.call(doc.querySelectorAll('.markdown-body li, article li'), function (li) {
+          var b = li.querySelector('strong'); if (!b) return;
+          var k = b.textContent.replace(/[：:\s]+$/, '').trim(), v = li.textContent.replace(b.textContent, '').replace(/^[：:\s]+/, '').trim();
+          if (!v || PEEK_KEYS.indexOf(k) < 0 || out.some(function (o) { return o[0] === k; })) return;
+          out.push([k, v.length > 60 ? v.slice(0, 58) + '…' : v]);
+        });
+        out.sort(function (a, b) { return PEEK_KEYS.indexOf(a[0]) - PEEK_KEYS.indexOf(b[0]); });
+        peekInfo[i.link] = out;
+        if (cur && peekItems[+cur.getAttribute('data-i')] === i) { fill(i); place(cur); }
+      }).catch(function () {});
+    }
+    root.addEventListener('mouseover', function (e) {
+      var a = e.target.closest('.mfc-grid [data-i]'); if (!a || a === cur) return;
+      cur = a; var i = peekItems[+a.getAttribute('data-i')];
+      clearTimeout(timer);
+      fill(i); box.classList.add('show'); place(a); sy = scrollY;
+      timer = setTimeout(function () { load(i); }, 120);
+    });
+    root.addEventListener('mouseout', function (e) {
+      var a = e.target.closest('.mfc-grid [data-i]'); if (!a || (e.relatedTarget && a.contains(e.relatedTarget))) return;
+      cur = null; clearTimeout(timer); box.classList.remove('show');
+    });
+    window.addEventListener('scroll', function () { if (cur && Math.abs(scrollY - sy) > 40) { cur = null; box.classList.remove('show'); } }, { passive: true });
+  }
   fetch('/collection/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
     root.classList.toggle('show-r18', showR18);
     // 每个子分类（名字开头同一个【xx】的连续一段）里，已收藏的在前、未收藏的放到这一段最后，段内原有顺序不变
@@ -521,7 +591,9 @@
         var cell = '<div class="mfc-item' + (unrel ? ' unreleased' : i.owned ? '' : ' missing') + (i.star ? ' star' : '') + (i.r18 ? ' r18' : '') + '"><img src="' + esc(thumb(i.img)) + '" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(i.name) + '" style="' + cover(i) + '">' +
           (i.star ? '<span class="mfc-ring"></span>' : '') + (unrel ? '<span class="mfc-unrel-tag">未发售</span>' : '') + '</div>';
         var tip = esc(i.name) + (unrel ? '（开发 / 发售中止）' : i.owned ? '（已收藏）' : '（未收藏）') + (i.star ? ' · 珍藏' : '');
-        return i.link ? '<a href="' + esc(i.link) + '" title="' + tip + '">' + cell + '</a>' : '<span title="' + tip + '">' + cell + '</span>';
+        // 鼠标悬停时显示大图卡片（见下面的 peek），所以不用浏览器自带的 title 提示，只留给读屏的 aria-label
+        i._sec = sec.title.split(' / ')[0]; i._unrel = unrel; var n = peekItems.push(i) - 1;
+        return i.link ? '<a href="' + esc(i.link) + '" aria-label="' + tip + '" data-i="' + n + '">' + cell + '</a>' : '<span aria-label="' + tip + '" data-i="' + n + '">' + cell + '</span>';
       }).join('');
       return '<div class="mfc-block' + (closed[sec.key] ? ' collapsed' : '') + '" data-key="' + esc(sec.key) + '"><div class="mfc-header" title="点击展开 / 收起"><div class="mfc-title-left"><span class="mfc-caret">▾</span>' + esc(sec.title) +
         (unrel ? ' <span class="mfc-legend">已公布、后来中止发售的商品（不计入藏品总数）</span></div>' +
@@ -531,6 +603,7 @@
         (sec.items.length ? '<div class="mfc-grid">' + cells + '</div>' : '<div class="mfc-empty-tip">暂无藏品</div>') + '</div>';
     }).join('');
     setTab(location.hash.slice(1) || 'all');
+    initPeek();
   }).catch(function () { root.innerHTML = '<div class="mfc-empty-tip">藏品清单加载失败，请刷新重试。</div>'; });
 })();
 </script>

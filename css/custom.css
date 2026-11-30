@@ -212,3 +212,33 @@
     padding: 1px 6px; border-radius: 3px; font-size: 11px; line-height: 1.5;
     background: rgba(0, 0, 0, 0.75); color: #e8c25a; border: 1px solid #8a6d3b;
 }
+
+/* ==========================================================================
+   藏品总览：鼠标悬停预览卡片（#mfc-peek，脚本在 collection/index.md 的 initPeek）
+   ========================================================================== */
+#mfc-peek {
+    position: fixed; z-index: 1050; width: 300px; pointer-events: none;
+    background: #1c1c1f; border: 1px solid #3a3a3f; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    opacity: 0; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease;
+}
+#mfc-peek.show { opacity: 1; transform: none; }
+#mfc-peek.own { border-color: #4caf50; }
+#mfc-peek.miss { border-color: #666; border-style: dashed; }
+#mfc-peek.unrel { border-color: #8a6d3b; }
+#mfc-peek .pk-img { background: #0e0e10; display: flex; align-items: center; justify-content: center; height: var(--pk, 300px); }
+#mfc-peek .pk-img img { max-width: 100%; max-height: var(--pk, 300px); object-fit: contain; display: block; }
+#mfc-peek.r18 .pk-img img { filter: blur(14px) brightness(0.6); }
+#mfc-peek .pk-txt { padding: 10px 12px 12px; }
+#mfc-peek .pk-name { color: #f2f2f2; font-size: 14px; font-weight: 600; line-height: 1.45; }
+#mfc-peek .pk-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 12px; }
+#mfc-peek .pk-meta span { padding: 0 8px; border-radius: 10px; line-height: 20px; background: #2a2a2e; color: #aaa; }
+#mfc-peek.own .pk-st { background: #1f3a21; color: #9be29f; }
+#mfc-peek.miss .pk-st { background: #2a2a2e; color: #bbb; }
+#mfc-peek.unrel .pk-st { color: #e8c25a; }
+#mfc-peek .pk-star { color: #e8c25a !important; }
+#mfc-peek ul { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid #2e2e33; font-size: 12.5px; line-height: 1.6; color: #c4c6c9; }
+#mfc-peek li b { color: #86868b; font-weight: 500; margin-right: 6px; }
+#mfc-peek.off { display: none; }
+#mfc-peek.mini .pk-txt { display: none; }
+@media (max-width: 1400px) { #mfc-peek .pk-name { font-size: 13px; } #mfc-peek ul { font-size: 12px; } }

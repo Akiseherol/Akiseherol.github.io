@@ -218,7 +218,7 @@
     var more = {
       '同人本': 'Doujinshi', 'R18': 'R18', '原画': 'Original Art', '分镜': 'Storyboard', '宣传CD': 'Promo CD', '特典': 'Bonus',
       '保护套': 'Case', '食品': 'Food', '杯子': 'Cup', '手机套': 'Phone Case', '钱包': 'Wallet', '钥匙包': 'Key Case',
-      '立牌': 'Acrylic Stand', '收纳盒': 'Storage Box', '装饰画': 'Canvas Art', '纸袋': 'Paper Bag', '挂历': 'Calendar',
+      '立牌': 'Acrylic Stand', '收纳盒': 'Storage Box', '帆布画': 'Canvas Art', '挂画': 'Tapestry', '装饰画': 'Canvas Art', '纸袋': 'Paper Bag', '挂历': 'Calendar',
       '贴纸': 'Sticker', '色纸': 'Shikishi', '书签': 'Bookmark', '帽子': 'Hat', '筷子': 'Chopsticks', '怀表链': 'Watch Chain',
       '手机壳': 'Phone Case', '垫板': 'Pencil Board', '复制原画': 'Reproduction Art', 'QUO卡': 'QUO Card', '数据CD': 'Data CD',
       '语音CD': 'Voice CD', 'BD': 'BD', '歌曲集': 'Song Collection', '演唱会': 'Concert', '钢琴集': 'Piano Album',

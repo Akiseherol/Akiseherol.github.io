@@ -728,6 +728,12 @@
             "y": 50,
             "z": 1
           }
+        },
+        {
+          "name": "【配件】DD 用修智馆学院 美化委员会制服（Whitesnow）",
+          "link": "/collection/figures/yh_1247591156",
+          "img": "https://img.fortune-arterial.com/figures/yahoo/1247591156_1.jpg",
+          "owned": false
         }
       ]
     },
@@ -747,7 +753,7 @@
           }
         },
         {
-          "name": "【保护套】平板电脑保护套（Gamers）",
+          "name": "【保护套】Ipad保护套（ゲーマーズ）",
           "link": "/collection/goods/tablet_case",
           "img": "/news/archive/august-soft.com/goods/pic/goods147a.jpg",
           "owned": true,
@@ -805,7 +811,7 @@
           "name": "【随行杯】不锈钢随行杯 瑛里华&白",
           "link": "/collection/goods/sy_992012526",
           "img": "/img/suruga/992012526.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -1007,174 +1013,6 @@
           "crop": {
             "x": 0,
             "y": 0,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】B2 挂毯 瑛里华&白（JIPANG 景品）",
-          "link": "/collection/goods/b2_tapestry_erika_shiro",
-          "img": "/news/archive/august-soft.com/goods/pic/goods108a.jpg",
-          "owned": true,
-          "crop": {
-            "x": 3.4,
-            "y": 59.1,
-            "z": 2.05
-          }
-        },
-        {
-          "name": "【挂毯】B2 挂毯 瑛里华（JIPANG 景品）",
-          "link": "/collection/goods/b2_tapestry_erika",
-          "img": "/news/archive/august-soft.com/goods/pic/goods108a.jpg",
-          "owned": true,
-          "crop": {
-            "x": 47.6,
-            "y": 74.5,
-            "z": 2.05
-          }
-        },
-        {
-          "name": "【挂毯】B2 竖挂毯 瑛里华 婚纱 ver.",
-          "link": "/collection/goods/sy_873120486",
-          "img": "/img/suruga/873120486.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】双面绒 B2 挂毯 瑛里华&阳菜（Iris Mysteria 联动）",
-          "link": "/collection/goods/sy_873902529",
-          "img": "/img/suruga/873902529.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】双面绒 B2 挂毯 瑛里华",
-          "link": "/collection/goods/sy_873146469",
-          "img": "https://img.fortune-arterial.com/goods/local/curtain_tape_arterial01-b2ws.jpg",
-          "owned": true
-        },
-        {
-          "name": "【挂毯】双面绒 B2 挂毯 阳菜 女仆装",
-          "link": "/collection/goods/sy_873146470",
-          "img": "https://img.fortune-arterial.com/goods/local/curtain_tape_arterial02-b2ws.jpg",
-          "owned": true
-        },
-        {
-          "name": "【挂毯】B2 挂毯 瑛里华「赤之约定永远……」（X-RATED）",
-          "link": "/collection/goods/sy_873041751",
-          "img": "/img/suruga/873041751.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          },
-          "star": true
-        },
-        {
-          "name": "【挂毯】动画版 B2 挂毯 全员集合",
-          "link": "/collection/goods/sy_873000004",
-          "img": "/img/suruga/873000004.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】动画化纪念挂毯 奏&鹰月樱",
-          "link": "/collection/goods/sy_873000646",
-          "img": "/img/suruga/873000646.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】A3 挂毯 奏&阳菜&白（Gamers DVD/BD 1～3 卷特典）",
-          "link": "/collection/goods/sy_873001504",
-          "img": "/img/suruga/873001504.jpg",
-          "owned": true,
-          "crop": {
-            "x": 0,
-            "y": 23.6,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】B 瑛里华&桐叶（Gamers DVD/BD 4～6 卷特典）",
-          "link": "/collection/goods/sy_873002165",
-          "img": "/img/suruga/873002165.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 0,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】B2 挂毯 C 千堂伽耶（月）",
-          "link": "/collection/goods/sy_873025255",
-          "img": "/img/suruga/873025255.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】Traveling August 挂毯（演唱会）",
-          "img": "https://img.fortune-arterial.com/goods/local/v_po_traveling_tapestry.jpg",
-          "owned": true,
-          "link": "/collection/goods/v_goods_001"
-        },
-        {
-          "name": "【挂毯】B2 挂毯 阳菜（Iris Mysteria 联动）",
-          "link": "/collection/goods/sy_873051614",
-          "img": "/img/suruga/873051614.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】B1 挂毯 瑛里华「赤之约定永远……」（X-RATED）",
-          "link": "/collection/goods/sy_873041750",
-          "img": "/img/suruga/873041750.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【挂毯】动画版 B2 挂毯 泳池",
-          "link": "/collection/goods/sy_873000003",
-          "img": "/img/suruga/873000003.jpg",
-          "owned": false
-        },
-        {
-          "name": "【挂毯】A3 挂毯 瑛里华&奏（FA 套装 Part.2）",
-          "link": "/collection/goods/sy_873002191",
-          "img": "/img/suruga/873002191.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
             "z": 1
           }
         },
@@ -2555,7 +2393,7 @@
           "name": "【挂绳】手机挂绳 桐叶",
           "link": "/collection/goods/phone_strap_kiriha",
           "img": "/news/archive/august-soft.com/goods/pic/goods69a.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 51.6,
             "y": 50.2,
@@ -2577,7 +2415,7 @@
           "name": "【挂绳】手机挂绳 奏",
           "link": "/collection/goods/phone_strap_kanade",
           "img": "/news/archive/august-soft.com/goods/pic/goods69a.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 99.7,
             "y": 49,
@@ -2782,6 +2620,17 @@
           "name": "【打火机】Zippo 白 Ver.2 Gold Limited",
           "link": "/collection/goods/sy_762001104",
           "img": "/img/suruga/762001104.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【打火机】游戏厅景品 油打火机 10 个装",
+          "link": "/collection/goods/mc_m55052652490",
+          "img": "https://img.fortune-arterial.com/goods/mercari/m55052652490_1.jpg",
           "owned": false,
           "crop": {
             "x": 50,
@@ -3070,17 +2919,6 @@
           }
         },
         {
-          "name": "【立牌】等身大充气 POP 桐叶",
-          "link": "/collection/goods/buy_m25042309399",
-          "img": "https://img.fortune-arterial.com/buyee/M25042309399_01.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
           "name": "【立牌】亚克力立牌 瑛里华（2020）",
           "link": "/collection/goods/sy_508089800",
           "img": "/img/suruga/508089800.jpg",
@@ -3260,7 +3098,7 @@
           "name": "【吧唧】罐吧唧 白（Q 版，绿色）",
           "link": "/collection/goods/xy_badge_shiro",
           "img": "https://img.fortune-arterial.com/goods/xianyu/badge_shiro.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -3271,7 +3109,7 @@
           "name": "【吧唧】罐吧唧 奏（Q 版，橙色）",
           "link": "/collection/goods/xy_badge_kanade",
           "img": "https://img.fortune-arterial.com/goods/xianyu/badge_kanade.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -3312,95 +3150,7 @@
           }
         },
         {
-          "name": "【装饰画】F6 装饰画 瑛里华（画师亲笔签名）",
-          "link": "/collection/goods/sy_508098438",
-          "img": "/img/suruga/508098438.jpg",
-          "owned": true,
-          "crop": {
-            "x": 100,
-            "y": 0,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】F6 装饰画 阳菜（画师亲笔签名）",
-          "link": "/collection/goods/sy_508098439",
-          "img": "/img/suruga/508098439.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】奏（べっかんこう亲笔签名）",
-          "link": "/collection/goods/sy_560012990",
-          "img": "/img/suruga/560012990.jpg",
-          "owned": true,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】F3 装饰画 瑛里华",
-          "link": "/collection/goods/sy_608327429",
-          "img": "/img/suruga/608327429.jpg",
-          "owned": true,
-          "crop": {
-            "x": 100,
-            "y": 0,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】白（べっかんこう亲笔签名）",
-          "link": "/collection/goods/sy_560012988",
-          "img": "/img/suruga/560012988.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】桐叶（べっかんこう亲笔签名）",
-          "link": "/collection/goods/sy_560012989",
-          "img": "/img/suruga/560012989.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】14 阳菜（August 20 周年，べっかんこう签名）",
-          "link": "/collection/goods/sy_508392521",
-          "img": "/img/suruga/508392521.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【装饰画】F10 装饰画（A）阳菜",
-          "link": "/collection/goods/sy_185140848",
-          "img": "/img/suruga/185140848.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
-          "name": "【套装】FA 套装 Part.2（钥匙扣/挂毯/拼图/御守）",
+          "name": "【套装】FA 套装 Part.2（钥匙扣/挂画/拼图/御守）",
           "link": "/collection/goods/sy_873000170",
           "img": "/img/suruga/873000170.jpg",
           "owned": true,
@@ -3436,7 +3186,7 @@
           "name": "【套装】C79 FA 套装 Part.3",
           "link": "/collection/goods/sy_608277397",
           "img": "/img/suruga/608277397.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -3569,7 +3319,7 @@
           "name": "【纸袋】特制纸袋（C72 套装）",
           "link": "/collection/goods/sy_608174868",
           "img": "/img/suruga/608174868.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -3580,7 +3330,7 @@
           "name": "【纸袋】特制大纸袋（C73 套装）",
           "link": "/collection/goods/sy_608037421",
           "img": "/img/suruga/608037421.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -3720,17 +3470,6 @@
           }
         },
         {
-          "name": "【文件夹】文件夹（C73 套装）",
-          "link": "/collection/goods/sy_994900629",
-          "img": "/img/suruga/994900629.jpg",
-          "owned": false,
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "z": 1
-          }
-        },
-        {
           "name": "【文件夹】フォーチュン アテリアル クリアファイル",
           "link": "/collection/goods/md_1175059014",
           "img": "/img/mandarake/m1175059014.jpg",
@@ -3853,6 +3592,17 @@
           }
         },
         {
+          "name": "【挂历】电击萌王 2020 年挂历 永远的女主角 Ver.（封面 瑛里华）",
+          "link": "/collection/goods/mc_m79157299825",
+          "img": "https://img.fortune-arterial.com/goods/mercari/m79157299825_1.jpg",
+          "owned": true,
+          "crop": {
+            "x": 85,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
           "name": "【贴纸】风纪贴纸 瑛里华（C75 套装）",
           "link": "/collection/goods/discipline_sticker_erika",
           "img": "/img/suruga/859001539.jpg",
@@ -3911,7 +3661,7 @@
           "name": "【贴纸】TECH GIAN 2007年6月号付录 特制贴纸",
           "link": "/collection/goods/fj_c1248004751",
           "img": "https://img.fortune-arterial.com/goods/fromjapan/c1248004751_1.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -4280,7 +4030,7 @@
           "name": "【抱枕】长条抱枕 瑛里华",
           "link": "/collection/goods/stick_cushion_erika",
           "img": "/news/archive/august-soft.com/goods/pic/goods79a.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 0,
             "y": 0,
@@ -4401,6 +4151,17 @@
           "name": "【床单】オーガスト (べっかんこう) 千堂瑛里華ベッドシーツ",
           "link": "/collection/goods/md_1297824111",
           "img": "/img/mandarake/m1297824111.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【抱枕】等身大充气 POP 桐叶",
+          "link": "/collection/goods/buy_m25042309399",
+          "img": "https://img.fortune-arterial.com/buyee/M25042309399_01.jpg",
           "owned": true,
           "crop": {
             "x": 50,
@@ -4928,6 +4689,262 @@
             "y": 50,
             "z": 1
           }
+        },
+        {
+          "name": "【挂画】B2 挂画 瑛里华&白（JIPANG 景品）",
+          "link": "/collection/goods/b2_tapestry_erika_shiro",
+          "img": "/news/archive/august-soft.com/goods/pic/goods108a.jpg",
+          "owned": true,
+          "crop": {
+            "x": 3.4,
+            "y": 59.1,
+            "z": 2.05
+          }
+        },
+        {
+          "name": "【挂画】B2 挂画 瑛里华（JIPANG 景品）",
+          "link": "/collection/goods/b2_tapestry_erika",
+          "img": "/news/archive/august-soft.com/goods/pic/goods108a.jpg",
+          "owned": true,
+          "crop": {
+            "x": 47.6,
+            "y": 74.5,
+            "z": 2.05
+          }
+        },
+        {
+          "name": "【挂画】B2 竖挂画 瑛里华 婚纱 ver.",
+          "link": "/collection/goods/sy_873120486",
+          "img": "/img/suruga/873120486.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】双面绒 B2 挂画 瑛里华&阳菜（Iris Mysteria 联动）",
+          "link": "/collection/goods/sy_873902529",
+          "img": "/img/suruga/873902529.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】双面绒 B2 挂画 瑛里华",
+          "link": "/collection/goods/sy_873146469",
+          "img": "https://img.fortune-arterial.com/goods/local/curtain_tape_arterial01-b2ws.jpg",
+          "owned": true
+        },
+        {
+          "name": "【挂画】双面绒 B2 挂画 阳菜 女仆装",
+          "link": "/collection/goods/sy_873146470",
+          "img": "https://img.fortune-arterial.com/goods/local/curtain_tape_arterial02-b2ws.jpg",
+          "owned": true
+        },
+        {
+          "name": "【挂画】B2 挂画 瑛里华「赤之约定永远……」（X-RATED）",
+          "link": "/collection/goods/sy_873041751",
+          "img": "/img/suruga/873041751.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          },
+          "star": true
+        },
+        {
+          "name": "【挂画】动画版 B2 挂画 全员集合",
+          "link": "/collection/goods/sy_873000004",
+          "img": "/img/suruga/873000004.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】动画化纪念挂画 奏&鹰月樱",
+          "link": "/collection/goods/sy_873000646",
+          "img": "/img/suruga/873000646.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】A3 挂画 奏&阳菜&白（Gamers DVD/BD 1～3 卷特典）",
+          "link": "/collection/goods/sy_873001504",
+          "img": "/img/suruga/873001504.jpg",
+          "owned": true,
+          "crop": {
+            "x": 0,
+            "y": 23.6,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】B 瑛里华&桐叶（Gamers DVD/BD 4～6 卷特典）",
+          "link": "/collection/goods/sy_873002165",
+          "img": "/img/suruga/873002165.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】B2 挂画 C 千堂伽耶（月）",
+          "link": "/collection/goods/sy_873025255",
+          "img": "/img/suruga/873025255.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】Traveling August 挂画（演唱会）",
+          "img": "https://img.fortune-arterial.com/goods/local/v_po_traveling_tapestry.jpg",
+          "owned": true,
+          "link": "/collection/goods/v_goods_001"
+        },
+        {
+          "name": "【挂画】B2 挂画 阳菜（Iris Mysteria 联动）",
+          "link": "/collection/goods/sy_873051614",
+          "img": "/img/suruga/873051614.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】B1 挂画 瑛里华「赤之约定永远……」（X-RATED）",
+          "link": "/collection/goods/sy_873041750",
+          "img": "/img/suruga/873041750.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【挂画】动画版 B2 挂画 泳池",
+          "link": "/collection/goods/sy_873000003",
+          "img": "/img/suruga/873000003.jpg",
+          "owned": false
+        },
+        {
+          "name": "【挂画】A3 挂画 瑛里华&奏（FA 套装 Part.2）",
+          "link": "/collection/goods/sy_873002191",
+          "img": "/img/suruga/873002191.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】F6 帆布画 瑛里华（画师亲笔签名）",
+          "link": "/collection/goods/sy_508098438",
+          "img": "/img/suruga/508098438.jpg",
+          "owned": true,
+          "crop": {
+            "x": 100,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】F6 帆布画 阳菜（画师亲笔签名）",
+          "link": "/collection/goods/sy_508098439",
+          "img": "/img/suruga/508098439.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】奏（べっかんこう亲笔签名）",
+          "link": "/collection/goods/sy_560012990",
+          "img": "/img/suruga/560012990.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】F3 帆布画 瑛里华",
+          "link": "/collection/goods/sy_608327429",
+          "img": "/img/suruga/608327429.jpg",
+          "owned": true,
+          "crop": {
+            "x": 100,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】白（べっかんこう亲笔签名）",
+          "link": "/collection/goods/sy_560012988",
+          "img": "/img/suruga/560012988.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】桐叶（べっかんこう亲笔签名）",
+          "link": "/collection/goods/sy_560012989",
+          "img": "/img/suruga/560012989.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】14 阳菜（August 20 周年，べっかんこう签名）",
+          "link": "/collection/goods/sy_508392521",
+          "img": "/img/suruga/508392521.jpg",
+          "owned": true,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【帆布画】F10 帆布画（A）阳菜",
+          "link": "/collection/goods/sy_185140848",
+          "img": "/img/suruga/185140848.jpg",
+          "owned": false,
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "z": 1
+          }
         }
       ]
     },
@@ -5403,12 +5420,6 @@
           "link": "/collection/goods/v_card_019"
         },
         {
-          "name": "【相卡】瑛里华",
-          "img": "https://img.fortune-arterial.com/postcards/local/v_pc_1139.jpg",
-          "owned": true,
-          "link": "/collection/goods/v_card_020"
-        },
-        {
           "name": "【相卡】桐叶",
           "img": "https://img.fortune-arterial.com/postcards/local/v_pc_1161.jpg",
           "owned": true,
@@ -5454,6 +5465,39 @@
           "link": "/collection/goods/v_card_030"
         },
         {
+          "name": "【相卡】相片 瑛里华（相框）",
+          "link": "/collection/goods/buy_m24110310174_3",
+          "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
+          "owned": true,
+          "crop": {
+            "x": 97,
+            "y": 5,
+            "z": 2.38
+          }
+        },
+        {
+          "name": "【相卡】相片 白（相框）",
+          "link": "/collection/goods/buy_m24110310174_6",
+          "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
+          "owned": true,
+          "crop": {
+            "x": 100,
+            "y": 82,
+            "z": 2.27
+          }
+        },
+        {
+          "name": "【相卡】相片 桐叶（相框）",
+          "link": "/collection/goods/buy_m24110310174_5",
+          "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
+          "owned": true,
+          "crop": {
+            "x": 62,
+            "y": 85,
+            "z": 2.27
+          }
+        },
+        {
           "name": "【相卡】阳菜&奏",
           "img": "https://img.fortune-arterial.com/postcards/local/v7_pc_haruna_kanade.jpg",
           "owned": true,
@@ -5488,17 +5532,6 @@
           }
         },
         {
-          "name": "【相卡】相片 瑛里华（相框）",
-          "link": "/collection/goods/buy_m24110310174_3",
-          "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
-          "owned": true,
-          "crop": {
-            "x": 97,
-            "y": 5,
-            "z": 2.38
-          }
-        },
-        {
           "name": "【相卡】相片 瑛里华 双人（横版）",
           "link": "/collection/goods/buy_m24110310174_4",
           "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
@@ -5509,28 +5542,6 @@
             "z": 2.19
           },
           "star": true
-        },
-        {
-          "name": "【相卡】相片 桐叶（相框）",
-          "link": "/collection/goods/buy_m24110310174_5",
-          "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
-          "owned": true,
-          "crop": {
-            "x": 62,
-            "y": 85,
-            "z": 2.27
-          }
-        },
-        {
-          "name": "【相卡】相片 白（相框）",
-          "link": "/collection/goods/buy_m24110310174_6",
-          "img": "https://img.fortune-arterial.com/buyee/M24110310174_01.jpg",
-          "owned": true,
-          "crop": {
-            "x": 100,
-            "y": 82,
-            "z": 2.27
-          }
         },
         {
           "name": "【相卡】赤之约定 非卖品相片",
@@ -5672,7 +5683,8 @@
             "x": 50,
             "y": 50,
             "z": 1
-          }
+          },
+          "star": true
         },
         {
           "name": "【相卡】赤之约定 相片 白（圣诞）",
@@ -5683,7 +5695,8 @@
             "x": 50,
             "y": 50,
             "z": 1
-          }
+          },
+          "star": true
         },
         {
           "name": "【相卡】桐叶&白（角色歌集 2 Project B Gamers 特典）",
@@ -5705,7 +5718,8 @@
             "x": 50,
             "y": 50,
             "z": 1
-          }
+          },
+          "star": true
         },
         {
           "name": "【封面】P-O-P 瑛里华替换封面（预约特典）",
@@ -5727,7 +5741,8 @@
             "x": 50,
             "y": 50,
             "z": 1
-          }
+          },
+          "star": true
         },
         {
           "name": "【明信片】一迅社 DNA Media Comics 店头告知 POP",
@@ -5738,7 +5753,8 @@
             "x": 50,
             "y": 50,
             "z": 1
-          }
+          },
+          "star": true
         }
       ]
     },
@@ -6499,12 +6515,6 @@
           "link": "/collection/goods/v_telecard_008"
         },
         {
-          "name": "【电话卡】Lycee 主题电话卡 女仆（视频截图，待补充）",
-          "img": "https://img.fortune-arterial.com/telecard/local/v_t_lycee_maid.jpg",
-          "owned": true,
-          "link": "/collection/goods/v_telecard_009"
-        },
-        {
           "name": "【电话卡】FORTUNE ARTERIAL テレカ3",
           "link": "/collection/goods/buy_r23120902232",
           "img": "https://img.fortune-arterial.com/buyee/R23120902232_01.jpg",
@@ -6563,7 +6573,7 @@
           "name": "【电话卡】瑛里华&阳菜等 3 人（Goodwill 特典）",
           "link": "/collection/goods/sy_978021781",
           "img": "/img/suruga/978021781.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -6992,7 +7002,8 @@
             "x": 50,
             "y": 50,
             "z": 1
-          }
+          },
+          "star": true
         },
         {
           "name": "【卡牌】Lycee 基础包 ver.1 August",
@@ -7043,7 +7054,7 @@
           "name": "【卡牌】ChaosTCG 付录 PR 卡未开封套装（奏、瑛里华、OS:オーガスト 1.00）",
           "link": "/collection/goods/fj_m24142609501",
           "img": "https://img.fortune-arterial.com/tcg/fromjapan/m24142609501_1.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -7333,7 +7344,7 @@
           "name": "【卡盒】瑛里华&白（Broccoli 抽奖 D 赏）",
           "link": "/collection/goods/sy_604022351",
           "img": "/img/suruga/604022351.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 50,
@@ -7350,6 +7361,12 @@
             "y": 50,
             "z": 1
           }
+        },
+        {
+          "name": "【桌垫】ChaosTCG 菲娜&瑛里华 布制游戏垫（补充包初回限定整箱特典）",
+          "link": "/collection/goods/yh_p1195043077",
+          "img": "https://img.fortune-arterial.com/tcg/yahoo/p1195043077_1.jpg",
+          "owned": false
         }
       ]
     },
@@ -10015,7 +10032,7 @@
           "name": "【同人本】【R18】HINA THERAPY",
           "link": "/collection/doujin/sy_zhoi15724",
           "img": "/img/suruga/zhoi15724.jpg",
-          "owned": false,
+          "owned": true,
           "crop": {
             "x": 50,
             "y": 0,
