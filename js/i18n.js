@@ -30,6 +30,8 @@
 
   if (!en) { addButton(); reveal(); return; }
   document.documentElement.lang = 'en';
+  document.documentElement.setAttribute('translate', 'no');
+  document.documentElement.classList.add('notranslate');
   addButton();
   setTimeout(reveal, 2500); // 词典加载失败也不要一直白屏
 
@@ -159,12 +161,20 @@
     }
     return false;
   }
+  // 同一个节点被反复改回中文（浏览器翻译插件等）时最多再翻 3 次，避免来回改把页面卡死
+  var seen = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function tooMany(n) {
+    if (!seen) return false;
+    var c = (seen.get(n) || 0) + 1;
+    seen.set(n, c);
+    return c > 3;
+  }
   function doText(n) {
     var v = n.nodeValue;
     if (!v || !CJK.test(v) || skipEl(n.parentNode)) return;
     var t = v.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
     var r = tr(t);
-    if (r == null) return;
+    if (r == null || tooMany(n)) return;
     var lead = /^\s/.test(v) ? ' ' : '', trail = /\s$/.test(v) ? ' ' : '';
     n.nodeValue = lead + r + trail;
   }
@@ -172,7 +182,7 @@
     if (skipEl(el)) return;
     for (var i = 0; i < ATTRS.length; i++) {
       var a = el.getAttribute(ATTRS[i]);
-      if (a && CJK.test(a)) { var r = tr(a.replace(/\s+/g, ' ').trim()); if (r != null) el.setAttribute(ATTRS[i], r); }
+      if (a && CJK.test(a)) { var r = tr(a.replace(/\s+/g, ' ').trim()); if (r != null && !tooMany(el)) el.setAttribute(ATTRS[i], r); }
     }
   }
   function walk(root) {
