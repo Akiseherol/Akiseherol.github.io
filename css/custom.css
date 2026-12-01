@@ -259,3 +259,9 @@
 /* 页脚：© 行 + All the love to FA!，居中 */
 .footer-inner, .footer-content { text-align: center !important; }
 .footer-content { display: block !important; width: 100%; }
+
+/* 单品页：收藏指数、入手友好、参考价格、入手途径 这 4 行用灰色底框框起来（class 由 scripts/rating-box.js 加） */
+li.fa-key { background: #26272b; margin: 0 0 0 -14px; padding: 4px 14px 4px 34px; list-style-position: inside; text-indent: -20px; border-left: 1px solid #44464d; border-right: 1px solid #44464d; }
+li.fa-key-first { margin-top: 10px; padding-top: 10px; border-top: 1px solid #44464d; border-radius: 10px 10px 0 0; }
+li.fa-key-last { margin-bottom: 6px; padding-bottom: 10px; border-bottom: 1px solid #44464d; border-radius: 0 0 10px 10px; }
+li.fa-key strong { color: #e6e6e8; }
