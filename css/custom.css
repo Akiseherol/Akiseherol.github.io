@@ -249,7 +249,7 @@
 #mfc-peek .pk-rec.good { color: #4cd964; background: rgba(76, 217, 100, .14); }
 #mfc-peek .pk-rec.meh { color: #c8c8cc; background: rgba(255, 255, 255, .1); }
 #mfc-peek .pk-rec.bad { color: #ff6b6b; background: rgba(255, 107, 107, .14); }
-#mfc-peek .pk-orig { display: block; color: #86868b; font-size: 11px; }
+#mfc-peek .pk-orig { display: table; margin: 4px 0 2px; padding: 2px 8px; color: #c4c6c9; font-size: inherit; background: #26272b; border: 1px solid #44464d; border-radius: 6px; } /* 原价一行：和单品页评分框一样的灰底框 */
 /* 窗口太窄、旁边放不下：不带图的小信息卡，贴在格子旁边 */
 #mfc-peek.tip .pk-img { display: none; }
 #mfc-peek.tip .pk-name { font-size: 12.5px; }
