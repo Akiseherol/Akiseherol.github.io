@@ -5,7 +5,7 @@
 
 
 
-<head><!-- hexo injector head_begin start --><script>try{if(localStorage.getItem("fa-lang")==="en"){var h=document.documentElement;h.classList.add("fa-i18n-wait","notranslate");h.lang="en";h.setAttribute("translate","no")}}catch(e){}</script><style>html.fa-i18n-wait body{visibility:hidden}.lang-toggle{display:inline-block;min-width:1.9em;padding:0 .35em;border:1px solid currentColor;border-radius:4px;font-size:.8em;line-height:1.5;text-align:center;font-weight:600}</style><!-- hexo injector head_begin end -->
+<head><!-- hexo injector head_begin start --><script>try{if(sessionStorage.getItem("fa-lang")==="en"){var h=document.documentElement;h.classList.add("fa-i18n-wait","notranslate");h.lang="en";h.setAttribute("translate","no")}}catch(e){}</script><style>html.fa-i18n-wait body{visibility:hidden}.lang-toggle{display:inline-block;min-width:1.9em;padding:0 .35em;border:1px solid currentColor;border-radius:4px;font-size:.8em;line-height:1.5;text-align:center;font-weight:600}</style><!-- hexo injector head_begin end -->
   <meta charset="UTF-8">
 
   <link rel="apple-touch-icon" sizes="76x76" href="https://img.fortune-arterial.com/1.ico">
@@ -27,7 +27,7 @@
 <meta property="og:description" content="&#x2F;* 1. 让主面板正常显示 *&#x2F; .mfc-main-board {    display: block !important;  }  &#x2F;* 2. ✨ 在这里加上顶部外边距，把整个大卡片区域往下顶 *&#x2F; .mfc-container {   margin-top: 80px !important;  }  &#x2F;* 3. 分类标题栏可以点击展开 &#x2F; 收起 *&#x2F; .mfc-header { cur">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-01T01:23:05.695Z">
+<meta property="article:modified_time" content="2026-12-01T01:34:22.001Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -503,12 +503,38 @@
   var peekItems = [], peekInfo = {};
   var PEEK_KEYS = ['发售时间', '收藏指数', '收藏难度', '二手指导价格']; // 小图卡只显示这几项
   var PEEK_LABEL = { '二手指导价格': '参考价格' }; // 小图卡里显示的名字
+  // 参考价格后面的涨跌标识：发售价格（日元）按固定汇率换成人民币，和参考价格比
+  var JPY_CNY = 0.048;
+  function yen(v) { var m = /([\d,]+)\s*(日元|円)/.exec(v || ''); return m ? +m[1].replace(/,/g, '') : 0; }
+  // 参考价格一行：去掉打分页选的【推荐】/【一般般】/【不推荐】，换成绿/灰/红标识；后面再跟和发售价比的涨跌
+  function priceLine(v, orig) {
+    var m = /^【(推荐|一般般|不推荐)】\s*/.exec(v), rec = m ? m[1] : '';
+    if (m) v = v.slice(m[0].length);
+    var en = document.documentElement.lang === 'en';
+    var badge = rec ? ' <span class="pk-rec ' + ({ '推荐': 'good', '一般般': 'meh', '不推荐': 'bad' })[rec] + '">' + ({ '推荐': en ? '👍 Worth it' : '👍 推荐', '一般般': en ? '👌 So-so' : '👌 一般般', '不推荐': en ? '✋ Not worth it' : '✋ 不推荐' })[rec] + '</span>' : '';
+    return '<li><b>' + esc(PEEK_LABEL['二手指导价格']) + '</b>' + esc(v) + badge + cmpBadge(v, orig) + '</li>';
+  }
+  function cmpBadge(ref, orig) {
+    var m = /([\d,]+)\s*人民币/.exec(ref || ''), y = yen(orig);
+    if (!m || !y) return '';
+    var cny = Math.round(y * JPY_CNY), r = +m[1].replace(/,/g, '') / (y * JPY_CNY), atLeast = /以上/.test(ref);
+    if (!(r > 0)) return '';
+    var en = document.documentElement.lang === 'en';
+    var base = '<span class="pk-orig">' + (en ? 'retail ≈ ¥' : '原价≈¥') + cny + '</span>';
+    var pct = function (x) { return Math.round(x * 100) + '%'; };
+    if (r >= 1.15 || (atLeast && r >= 1))
+      return ' <span class="pk-cmp up">▲ ' + (r >= 3 ? '×' + (r >= 10 ? Math.round(r) : r.toFixed(1)) : '+' + pct(r - 1)) + (atLeast ? '+' : '') + '</span>' + base;
+    if (atLeast) return '';
+    if (r <= 0.87) return ' <span class="pk-cmp down">▼ −' + pct(1 - r) + '</span>' + base;
+    return ' <span class="pk-cmp eq">≈ ' + (en ? 'flat' : '持平') + '</span>' + base;
+  }
+
   function initPeek() {
     if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     var box = document.createElement('div'); box.id = 'mfc-peek'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box);
     var cur = null, timer = null, sy = 0;
     // 卡片只放在格子右边的空白处，不盖住任何格子：空白宽就最大 340px，窄了就跟着缩小；
-    // 窄到 140px 以下只显示图片（.mini），不到 80px 就不显示
+    // 窗口太窄、旁边放不下（不到 140px）时改成不带图的小信息卡（.tip），贴在格子旁边
     function place(a) {
       var g = a.closest('.mfc-grid'), r = a.getBoundingClientRect(), edge = 0;
       [].forEach.call(g.children, function (c) { var cr = c.getBoundingClientRect(); if (cr.width && cr.right > edge) edge = cr.right; });
@@ -516,23 +542,30 @@
       var bd = document.getElementById('board'), br = bd ? bd.getBoundingClientRect().right : edge;
       if (innerWidth - br - 24 >= 200) edge = br;
       var room = innerWidth - edge - 24;
-      if (room < 80) { box.classList.add('off'); return; }
-      var w = Math.min(340, room);
-      box.classList.remove('off'); box.classList.toggle('mini', w < 140);
+      box.classList.remove('off');
+      var tip = room < 140, w, x;
+      box.classList.toggle('tip', tip);
+      if (tip) {
+        // 旁边没地方（窗口很窄）：改成不带图的小信息卡，贴在格子旁边（会压住相邻格子，鼠标移开就消失）
+        w = Math.min(190, innerWidth - 16);
+        x = r.right + 8 + w <= innerWidth - 8 ? r.right + 8 : Math.max(8, r.left - 8 - w);
+      } else {
+        w = Math.min(340, room);
+        x = edge + 12 + (room - w) / 2;
+      }
       if (box.offsetWidth !== w) { box.style.width = w + 'px'; box.style.setProperty('--pk', w + 'px'); }
-      var x = edge + 12 + (room - w) / 2;
       var h = box.offsetHeight, y = r.top + r.height / 2 - h / 2; y = Math.max(8, Math.min(innerHeight - h - 8, y));
       box.style.left = x + 'px'; box.style.top = y + 'px';
     }
     function lines(i) {
       var got = peekInfo[i.link];
       if (!got) return '';
-      return got.length ? '<ul>' + got.map(function (l) { return '<li><b>' + esc(PEEK_LABEL[l[0]] || l[0]) + '</b>' + esc(l[1]) + '</li>'; }).join('') + '</ul>' : '';
+      return got.length ? '<ul>' + got.map(function (l) { return (l[0] === '二手指导价格' ? priceLine(l[1], got.orig) : '<li><b>' + esc(PEEK_LABEL[l[0]] || l[0]) + '</b>' + esc(l[1]) + '</li>'); }).join('') + '</ul>' : '';
     }
     function fill(i) {
       var st = i._unrel ? '未发售' : i.owned ? '已收藏' : '未收藏';
       var hide = i.r18 && !root.classList.contains('show-r18');
-      box.className = (i._unrel ? 'unrel' : i.owned ? 'own' : 'miss') + (hide ? ' r18' : '') + (box.classList.contains('show') ? ' show' : '') + (box.classList.contains('mini') ? ' mini' : '') + (box.classList.contains('off') ? ' off' : '');
+      box.className = (i._unrel ? 'unrel' : i.owned ? 'own' : 'miss') + (hide ? ' r18' : '') + (box.classList.contains('show') ? ' show' : '') + (box.classList.contains('tip') ? ' tip' : '');
       box.innerHTML = '<div class="pk-img"><img src="' + esc(thumb(i.img)) + '" referrerpolicy="no-referrer" alt=""></div>' +
         '<div class="pk-txt"><div class="pk-name">' + esc(i.name) + '</div>' +
         '<div class="pk-meta"><span class="pk-st">' + st + '</span>' + (i.star ? '<span class="pk-star">★ 珍藏</span>' : '') + '<span class="pk-sec">' + esc(i._sec) + '</span></div>' +
@@ -551,6 +584,10 @@
           out.push([k, v.length > 60 ? v.slice(0, 58) + '…' : v]);
         });
         out.sort(function (a, b) { return PEEK_KEYS.indexOf(a[0]) - PEEK_KEYS.indexOf(b[0]); });
+        [].some.call(doc.querySelectorAll('.markdown-body li, article li'), function (li) {
+          var b = li.querySelector('strong'); if (!b || b.textContent.replace(/[：:\s]+$/, '').trim() !== '发售价格') return false;
+          out.orig = li.textContent.replace(b.textContent, '').replace(/^[：:\s]+/, '').trim(); return true;
+        });
         peekInfo[i.link] = out;
         if (cur && peekItems[+cur.getAttribute('data-i')] === i) { fill(i); place(cur); }
       }).catch(function () { delete peekInfo[i.link]; });

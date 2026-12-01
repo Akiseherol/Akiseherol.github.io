@@ -240,7 +240,20 @@
 #mfc-peek ul { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid #2e2e33; font-size: 12.5px; line-height: 1.6; color: #c4c6c9; }
 #mfc-peek li b { color: #86868b; font-weight: 500; margin-right: 6px; }
 #mfc-peek.off { display: none; }
-#mfc-peek.mini .pk-txt { display: none; }
+/* 参考价格 vs 发售价：涨红跌绿 */
+#mfc-peek .pk-cmp { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; font-size: 11px; line-height: 1.5; font-weight: 600; white-space: nowrap; }
+#mfc-peek .pk-cmp.up { color: #ff6b6b; background: rgba(255, 107, 107, .12); }
+#mfc-peek .pk-cmp.down { color: #4cd964; background: rgba(76, 217, 100, .12); }
+#mfc-peek .pk-cmp.eq { color: #aaa; background: rgba(255, 255, 255, .08); }
+#mfc-peek .pk-rec { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: 11px; line-height: 1.5; font-weight: 600; white-space: nowrap; }
+#mfc-peek .pk-rec.good { color: #4cd964; background: rgba(76, 217, 100, .14); }
+#mfc-peek .pk-rec.meh { color: #c8c8cc; background: rgba(255, 255, 255, .1); }
+#mfc-peek .pk-rec.bad { color: #ff6b6b; background: rgba(255, 107, 107, .14); }
+#mfc-peek .pk-orig { display: block; color: #86868b; font-size: 11px; }
+/* 窗口太窄、旁边放不下：不带图的小信息卡，贴在格子旁边 */
+#mfc-peek.tip .pk-img { display: none; }
+#mfc-peek.tip .pk-name { font-size: 12.5px; }
+#mfc-peek.tip ul { font-size: 12px; }
 @media (max-width: 1400px) { #mfc-peek .pk-name { font-size: 13px; } #mfc-peek ul { font-size: 12px; } }
 
 /* 页脚：© 行 + All the love to FA!，居中 */

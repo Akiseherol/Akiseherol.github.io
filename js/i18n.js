@@ -1,12 +1,12 @@
 /* 中英切换：右上角 EN / 中 按钮。
- * 选择存在 localStorage 'fa-lang'（zh / en）。英文模式下读取 /js/i18n-dict.json（中文原文 → 英文），
+ * 选择存在 sessionStorage 'fa-lang'（只在本次浏览有效，新打开网站默认中文）（zh / en）。英文模式下读取 /js/i18n-dict.json（中文原文 → 英文），
  * 把页面上的文字节点和 title/alt/placeholder 换成英文，动态生成的内容（藏品页、图库说明）用 MutationObserver 跟着翻译。
  * 词典里没有的句子按规则处理（日期、价格、【标签】、角色名），还是有中文的就保留原文。
  * 切换语言会刷新页面。 */
 (function () {
   var KEY = 'fa-lang';
   var lang = 'zh';
-  try { lang = localStorage.getItem(KEY) || 'zh'; } catch (e) {}
+  try { localStorage.removeItem(KEY); lang = sessionStorage.getItem(KEY) || 'zh'; } catch (e) {}
   var en = lang === 'en';
 
   // ---------- 按钮 ----------
@@ -20,7 +20,7 @@
     li.innerHTML = '<a class="nav-link" href="javascript:;" title="' + (en ? '切换到中文' : 'Switch to English') + '" aria-label="Language">' +
       '<span class="lang-toggle">' + (en ? '中' : 'EN') + '</span></a>';
     li.querySelector('a').addEventListener('click', function () {
-      try { localStorage.setItem(KEY, en ? 'zh' : 'en'); } catch (e) {}
+      try { sessionStorage.setItem(KEY, en ? 'zh' : 'en'); } catch (e) {}
       location.reload();
     });
     nav.appendChild(li);
