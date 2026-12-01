@@ -27,7 +27,7 @@
 <meta property="og:description" content="&#x2F;* 1. 让主面板正常显示 *&#x2F; .mfc-main-board {    display: block !important;  }  &#x2F;* 2. ✨ 在这里加上顶部外边距，把整个大卡片区域往下顶 *&#x2F; .mfc-container {   margin-top: 80px !important;  }  &#x2F;* 3. 分类标题栏可以点击展开 &#x2F; 收起 *&#x2F; .mfc-header { cur">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-30T22:38:04.607Z">
+<meta property="article:modified_time" content="2026-12-01T01:23:05.695Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -542,7 +542,7 @@
     function load(i) {
       if (!i.link || peekInfo[i.link]) return;
       peekInfo[i.link] = [];
-      fetch(i.link + '/').then(function (r) { return r.text(); }).then(function (html) {
+      fetch(i.link).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (html) {
         var doc = new DOMParser().parseFromString(html, 'text/html'), out = [];
         [].forEach.call(doc.querySelectorAll('.markdown-body li, article li'), function (li) {
           var b = li.querySelector('strong'); if (!b) return;
@@ -553,7 +553,7 @@
         out.sort(function (a, b) { return PEEK_KEYS.indexOf(a[0]) - PEEK_KEYS.indexOf(b[0]); });
         peekInfo[i.link] = out;
         if (cur && peekItems[+cur.getAttribute('data-i')] === i) { fill(i); place(cur); }
-      }).catch(function () {});
+      }).catch(function () { delete peekInfo[i.link]; });
     }
     root.addEventListener('mouseover', function (e) {
       var a = e.target.closest('.mfc-grid [data-i]'); if (!a || a === cur) return;
