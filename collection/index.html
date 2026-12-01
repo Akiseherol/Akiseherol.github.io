@@ -27,7 +27,7 @@
 <meta property="og:description" content="&#x2F;* 1. 让主面板正常显示 *&#x2F; .mfc-main-board {    display: block !important;  }  &#x2F;* 2. ✨ 在这里加上顶部外边距，把整个大卡片区域往下顶 *&#x2F; .mfc-container {   margin-top: 80px !important;  }  &#x2F;* 3. 分类标题栏可以点击展开 &#x2F; 收起 *&#x2F; .mfc-header { cur">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-01T01:34:22.001Z">
+<meta property="article:modified_time" content="2026-12-01T02:13:55.544Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -553,7 +553,11 @@
         w = Math.min(340, room);
         x = edge + 12 + (room - w) / 2;
       }
-      if (box.offsetWidth !== w) { box.style.width = w + 'px'; box.style.setProperty('--pk', w + 'px'); }
+      if (box.offsetWidth !== w) box.style.width = w + 'px';
+      // 图片高度：最多和卡片一样宽，但窗口矮时缩小图片，保证下面的文字（名字、四项信息）一定看得到
+      var txt = box.querySelector('.pk-txt'), th = txt ? txt.offsetHeight : 0;
+      var ih = Math.max(60, Math.min(w, innerHeight - 20 - th));
+      if (box.style.getPropertyValue('--pk') !== ih + 'px') box.style.setProperty('--pk', ih + 'px');
       var h = box.offsetHeight, y = r.top + r.height / 2 - h / 2; y = Math.max(8, Math.min(innerHeight - h - 8, y));
       box.style.left = x + 'px'; box.style.top = y + 'px';
     }
