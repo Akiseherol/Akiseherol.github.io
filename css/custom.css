@@ -242,3 +242,7 @@
 #mfc-peek.off { display: none; }
 #mfc-peek.mini .pk-txt { display: none; }
 @media (max-width: 1400px) { #mfc-peek .pk-name { font-size: 13px; } #mfc-peek ul { font-size: 12px; } }
+
+/* 页脚：© 行 + All the love to FA!，居中 */
+.footer-inner, .footer-content { text-align: center !important; }
+.footer-content { display: block !important; width: 100%; }
