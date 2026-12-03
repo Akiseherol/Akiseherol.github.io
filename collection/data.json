@@ -2,7 +2,7 @@
   "sections": [
     {
       "key": "games",
-      "title": "游戏 / Games",
+      "title": "游戏 | Games",
       "items": [
         {
           "name": "【游戏】FORTUNE ARTERIAL 初回限定版",
@@ -85,7 +85,7 @@
     },
     {
       "key": "figures",
-      "title": "手办 / Figures",
+      "title": "手办 | Figures",
       "items": [
         {
           "name": "【手办】千堂瑛里华 1/8 寿屋款",
@@ -739,7 +739,7 @@
     },
     {
       "key": "goods",
-      "title": "周边 / Goods",
+      "title": "周边 | Goods",
       "items": [
         {
           "name": "【模型】千堂瑛里华 1/24 富士美款 痛车 Toyota Altezza RS200",
@@ -3924,7 +3924,7 @@
     },
     {
       "key": "pillows",
-      "title": "抱枕&靠垫 / Dakimakura & Cushions",
+      "title": "抱枕/靠垫 | Dakimakura & Cushions",
       "items": [
         {
           "name": "【抱枕套】オーガスト (べっかんこう) 「FORTUNE ARTERIAL」 千堂瑛里華\"ふたり未来へ\"抱き枕カバー(ピクチャープレート欠) (",
@@ -4161,7 +4161,7 @@
     },
     {
       "key": "posters",
-      "title": "海报&挂画&版画 / Posters, Tapestries & Prints",
+      "title": "海报/挂画/版画 | Posters, Tapestries & Prints",
       "items": [
         {
           "name": "【海报】B2 宣传海报 角色歌集 feeling assort（初回特典）",
@@ -4950,7 +4950,7 @@
     },
     {
       "key": "flyers",
-      "title": "宣传单 / Flyers",
+      "title": "宣传单 | Flyers",
       "items": [
         {
           "name": "【宣传单】女主角集合（2008年1月25日发售决定）",
@@ -5010,7 +5010,7 @@
     },
     {
       "key": "postcards",
-      "title": "明信片 / 相卡 / Postcards",
+      "title": "明信片/相卡 | Postcards",
       "items": [
         {
           "name": "【明信片】白（August/ARIA 邮件 2007 夏）",
@@ -5760,7 +5760,7 @@
     },
     {
       "key": "telecard",
-      "title": "电话卡 / Telephone Cards",
+      "title": "电话卡 | Telephone Cards",
       "items": [
         {
           "name": "【电话卡】白（电击 G's 2007年4月号邮购）",
@@ -5966,8 +5966,8 @@
           "img": "/img/suruga/978002681.jpg",
           "owned": true,
           "crop": {
-            "x": 50,
-            "y": 50,
+            "x": 100,
+            "y": 4.6,
             "z": 1
           }
         },
@@ -6143,10 +6143,11 @@
           "img": "/img/suruga/978081936.jpg",
           "owned": true,
           "crop": {
-            "x": 50,
-            "y": 50,
+            "x": 100,
+            "y": 19.4,
             "z": 1
-          }
+          },
+          "star": true
         },
         {
           "name": "【电话卡】瑛里华 2 枚组（TECH GIAN 人气投票抽奖）",
@@ -6850,7 +6851,7 @@
     },
     {
       "key": "tcg",
-      "title": "TCG 卡牌 / Trading Cards",
+      "title": "TCG 卡牌 | Trading Cards",
       "items": [
         {
           "name": "【卡牌】ChaosTCG OS：August 1.00 体验卡组",
@@ -7372,7 +7373,7 @@
     },
     {
       "key": "media",
-      "title": "影音 / CD & DVD",
+      "title": "影音 | CD & DVD",
       "items": [
         {
           "name": "【单曲】「It's my Precious Time!」",
@@ -7788,7 +7789,7 @@
     },
     {
       "key": "books",
-      "title": "书籍 / Books",
+      "title": "书籍 | Books",
       "items": [
         {
           "name": "【漫画】官方正篇 Vol.1",
@@ -8684,7 +8685,7 @@
     },
     {
       "key": "doujinbook",
-      "title": "同人本 / Doujinshi",
+      "title": "同人本 | Doujinshi",
       "items": [
         {
           "name": "【同人本】FORTUNE ARTERIAL FANBOOK",
@@ -10356,7 +10357,7 @@
     },
     {
       "key": "doujin",
-      "title": "同人制品 / Doujin Goods",
+      "title": "同人制品 | Doujin Goods",
       "items": [
         {
           "name": "【同人音乐】修智管ビッグバンド / Magical Muse",
@@ -10559,7 +10560,7 @@
     },
     {
       "key": "unreleased",
-      "title": "未发售 / Unreleased",
+      "title": "未发售 | Unreleased",
       "items": [
         {
           "name": "【游戏】PS3 FORTUNE ARTERIAL 赤之约定",
