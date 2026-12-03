@@ -310,3 +310,8 @@ li.fa-key strong { color: #e6e6e8; }
   .tr-cols, .tr-row { grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1fr); gap: 0 8px; }
   .tr-bar-num { min-width: 0; }
 }
+
+/* 全站回到顶部按钮（source/js/to-top.js） */
+#fa-top { position: fixed; right: 22px; bottom: 28px; z-index: 50; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #555; background: rgba(28,28,28,.9); color: #ddd; font-size: 20px; line-height: 1; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s, border-color .2s; }
+#fa-top.show { opacity: 1; pointer-events: auto; }
+#fa-top:hover { border-color: #e0567a; color: #fff; }
