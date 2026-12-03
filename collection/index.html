@@ -27,7 +27,7 @@
 <meta property="og:description" content="&#x2F;* 1. 让主面板正常显示 *&#x2F; .mfc-main-board {    display: block !important;  }  &#x2F;* 2. ✨ 在这里加上顶部外边距，把整个大卡片区域往下顶 *&#x2F; .mfc-container {   margin-top: 80px !important;  }  &#x2F;* 3. 分类标题栏可以点击展开 &#x2F; 收起 *&#x2F; .mfc-header { cur">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-03T16:38:51.404Z">
+<meta property="article:modified_time" content="2026-12-03T17:57:05.649Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -623,6 +623,11 @@
       cur = null; clearTimeout(timer);
       // 卡片放在右边空白处时一直保留（显示最后停过的那一格）；窗口太窄、卡片压在格子上（.tip）时才在离开 0.3 秒后收起
       if (box.classList.contains('tip')) { clearTimeout(hideTimer); hideTimer = setTimeout(function () { if (!cur) { box.classList.remove('show'); shown = null; } }, 300); }
+    });
+    // 在格子以外的空白处点左键：收起卡片（下次停到格子上再出现）
+    document.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || !shown || e.target.closest('.mfc-grid [data-i]')) return;
+      clearTimeout(timer); clearTimeout(hideTimer); cur = null; shown = null; box.classList.remove('show');
     });
     window.addEventListener('scroll', function () { if (box.classList.contains('tip') && shown && Math.abs(scrollY - sy) > 40) { cur = null; shown = null; box.classList.remove('show'); } }, { passive: true });
   }
