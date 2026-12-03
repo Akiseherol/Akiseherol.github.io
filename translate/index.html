@@ -21,19 +21,19 @@
   
     <meta name="description" content="读取中…                           #初翻（GPT6 sol）润色                   (function () {   var $ &#x3D; function (id) { return document.getElementById(id); };   var BASE &#x3D; &#39;&#x2F;translate&#x2F;data&#x2F;&#39;;   var idx &#x3D; null,">
 <meta property="og:type" content="website">
-<meta property="og:title" content="汉化进度">
+<meta property="og:title" content="FA二次汉化进度">
 <meta property="og:url" content="https://fortune-arterial.com/translate/index.html">
 <meta property="og:site_name" content="Fortune Arterial收藏馆">
 <meta property="og:description" content="读取中…                           #初翻（GPT6 sol）润色                   (function () {   var $ &#x3D; function (id) { return document.getElementById(id); };   var BASE &#x3D; &#39;&#x2F;translate&#x2F;data&#x2F;&#39;;   var idx &#x3D; null,">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-03T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-03T14:49:35.892Z">
+<meta property="article:modified_time" content="2026-12-03T14:52:36.968Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>汉化进度 - Fortune Arterial收藏馆</title>
+  <title>FA二次汉化进度 - Fortune Arterial收藏馆</title>
 
   <link  rel="stylesheet" href="/lib/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -378,7 +378,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle">汉化进度</span>
+            <span id="subtitle">FA二次汉化进度</span>
           
         </div>
 
@@ -462,15 +462,16 @@
     [].forEach.call(document.querySelectorAll('.tr-side a'), function (a) { a.classList.toggle('on', a.dataset.id === id); });
     var f = e.f;
     $('tr-head').innerHTML = '<h3>' + esc(f.id) + ' <small>' + esc(e.r.route + ' · ' + f.label) + '</small></h3>' +
-      '<p>初翻 ' + f.first + ' 句 · 润色 ' + (f.polished || 0) + ' 句</p>';
+      '<p>初翻 ' + f.first + ' 句 · 润色到第 ' + (f.polished || 0) + ' 句（改动 ' + (f.edited || 0) + ' 句，<span class="tr-legend">金色竖线</span>标出）</p>';
     $('tr-rows').innerHTML = '<p class="tr-empty">读取中…</p>';
     fetch(BASE + id + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (rows) {
       if (cur !== id) return;
       $('tr-rows').innerHTML = rows.map(function (x, i) {
         var sp = x[0] ? '<span class="tr-sp">' + esc(x[0]) + '</span>' : '';
-        return '<div class="tr-row' + (x[0] ? ' talk' : '') + '"><div class="tr-n">' + (i + 1) + '</div>' +
+        var has = x.length > 2;
+        return '<div class="tr-row' + (x[0] ? ' talk' : '') + (x[3] ? ' edited' : '') + '"><div class="tr-n">' + (i + 1) + '</div>' +
           '<div class="tr-t">' + sp + esc(x[1]) + '</div>' +
-          '<div class="tr-t' + (x[2] ? '' : ' todo') + '">' + (x[2] ? sp + esc(x[2]) : '待润色') + '</div></div>';
+          '<div class="tr-t tr-p' + (has ? '' : ' todo') + '">' + (has ? sp + esc(x[2]) : '待润色') + '</div></div>';
       }).join('');
     }).catch(function () { $('tr-rows').innerHTML = '<p class="tr-empty">读取失败，请刷新重试。</p>'; });
   }

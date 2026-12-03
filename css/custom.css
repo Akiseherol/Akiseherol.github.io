@@ -301,6 +301,8 @@ li.fa-key strong { color: #e6e6e8; }
 .tr-n { color: #66686d; font-size: 0.75rem; text-align: right; padding-top: 3px; }
 .tr-sp { display: block; color: #30a9de; font-size: 0.78rem; line-height: 1.4; }
 .tr-t.todo { color: #55575c; font-size: 0.82rem; }
+.tr-row.edited .tr-p { border-left: 3px solid #e8c25a; padding-left: 8px; margin-left: -11px; }
+.tr-legend { color: #e8c25a; }
 .tr-empty { color: #8a8a8a; }
 @media (max-width: 767px) {
   .tr-wrap { grid-template-columns: 1fr; }
