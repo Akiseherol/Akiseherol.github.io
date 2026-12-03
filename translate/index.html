@@ -27,7 +27,7 @@
 <meta property="og:description" content="读取中…                           #初翻（GPT6 sol）润色                   (function () {   var $ &#x3D; function (id) { return document.getElementById(id); };   var BASE &#x3D; &#39;&#x2F;translate&#x2F;data&#x2F;&#39;;   var idx &#x3D; null,">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-03T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-03T14:52:36.968Z">
+<meta property="article:modified_time" content="2026-12-03T16:19:20.123Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -161,18 +161,6 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/news/" target="_self">
-                <i class="iconfont icon-articles"></i>
-                <span>资讯</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
               <a class="nav-link" href="/translate/" target="_self">
                 <i class="iconfont icon-pen"></i>
                 <span>汉化</span>
@@ -281,20 +269,6 @@
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-brush"></i>
                   <span>动画原画</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/news/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-articles"></i>
-                  <span>资讯</span>
                 </div>
               </a>
             </div>
@@ -437,8 +411,8 @@
     var h = '';
     idx.routes.forEach(function (r, ri) {
       var done = 0, all = 0;
-      r.files.forEach(function (f) { all += f.lines; done += f.first || 0; });
-      h += '<details class="tr-route"' + (r.files.some(function (f) { return f.first; }) ? ' open' : '') + '><summary><span>' + esc(r.group + ' · ' + r.route) + '</span><em>' + pct(done, all) + '%</em></summary><ul>';
+      r.files.forEach(function (f) { all += f.lines; done += f.polished || 0; });
+      h += '<details class="tr-route"' + (r.files.some(function (f) { return f.first; }) ? ' open' : '') + '><summary><span>' + esc(r.group + ' · ' + r.route) + '</span><em title="润色进度">' + pct(done, all) + '%</em></summary><ul>';
       r.files.forEach(function (f) {
         files[f.id] = { f: f, r: r };
         var st = !f.first ? '<b class="tr-tag none">未开始</b>' :
@@ -480,7 +454,7 @@
     idx = d;
     var nfirst = 0, nall = 0;
     d.routes.forEach(function (r) { r.files.forEach(function (f) { nall++; if (f.first) nfirst++; }); });
-    $('tr-summary').innerHTML = bar('初翻', d.first, d.total, 'first') + bar('润色', d.polished, d.total, 'pol') +
+    $('tr-summary').innerHTML = bar('润色', d.polished, d.total, 'pol') +
       '<p class="tr-note">已初翻 ' + nfirst + ' / ' + nall + ' 个章节 · 更新于 ' + d.updated + '。初翻用 GPT6 sol（High 推理档）完成，润色由人工逐句修改。</p>';
     renderSide();
     open(location.hash.slice(1));
