@@ -3492,18 +3492,6 @@
           }
         },
         {
-          "name": "【复制原画】べっかんこう 签名复制原画 X-RATED（2021 新春）",
-          "img": "https://img.fortune-arterial.com/goods/local/v_g_xrated.jpg",
-          "owned": true,
-          "link": "/collection/goods/v_goods_004",
-          "star": true,
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "z": 1
-          }
-        },
-        {
           "name": "【挂历】2008 年插画挂历（C73 套装）",
           "link": "/collection/goods/sy_605803079",
           "img": "/img/suruga/605803079.jpg",
@@ -3936,7 +3924,7 @@
     },
     {
       "key": "pillows",
-      "title": "抱枕 / 靠垫 / Dakimakura & Cushions",
+      "title": "抱枕&靠垫 / Dakimakura & Cushions",
       "items": [
         {
           "name": "【抱枕套】オーガスト (べっかんこう) 「FORTUNE ARTERIAL」 千堂瑛里華\"ふたり未来へ\"抱き枕カバー(ピクチャープレート欠) (",
@@ -4173,7 +4161,7 @@
     },
     {
       "key": "posters",
-      "title": "海报 / Posters",
+      "title": "海报&挂画&版画 / Posters, Tapestries & Prints",
       "items": [
         {
           "name": "【海报】B2 宣传海报 角色歌集 feeling assort（初回特典）",
@@ -4932,6 +4920,18 @@
           "crop": {
             "x": 50,
             "y": 50,
+            "z": 1
+          }
+        },
+        {
+          "name": "【复制原画】べっかんこう 签名复制原画 X-RATED（2021 新春）",
+          "img": "https://img.fortune-arterial.com/goods/local/v_g_xrated.jpg",
+          "owned": true,
+          "link": "/collection/goods/v_goods_004",
+          "star": true,
+          "crop": {
+            "x": 0,
+            "y": 0,
             "z": 1
           }
         },
