@@ -277,7 +277,10 @@ li.fa-key strong { color: #e6e6e8; }
 .tr-bar-num { flex: none; min-width: 15em; text-align: right; color: #aaa; font-size: 0.85rem; }
 .tr-note { margin: 8px 0 0; color: #8a8a8a; font-size: 0.85rem; }
 .tr-wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
-.tr-side { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; padding-right: 4px; }
+/* 左栏和正文各自在框里滚动（不是整个网页滚），高度约等于一屏 */
+.tr-side { height: calc(100vh - 110px); min-height: 360px; overflow-y: auto; padding-right: 4px; }
+.tr-main { display: flex; flex-direction: column; height: calc(100vh - 110px); min-height: 360px; }
+.tr-rows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 .tr-route { margin-bottom: 6px; }
 .tr-route summary { display: flex; justify-content: space-between; gap: 6px; cursor: pointer; padding: 4px 6px; border-radius: 6px; background: #26272b; color: #e6e6e8; font-size: 0.88rem; }
 .tr-route summary em { font-style: normal; color: #8a8a8a; }
@@ -296,7 +299,7 @@ li.fa-key strong { color: #e6e6e8; }
 .tr-head h3 small { color: #aaa; font-size: 0.85rem; margin-left: 6px; }
 .tr-head p { margin: 0 0 8px; color: #8a8a8a; font-size: 0.85rem; }
 .tr-cols, .tr-row { display: grid; grid-template-columns: 3em minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
-.tr-cols { position: sticky; top: 60px; z-index: 2; padding: 6px 0; background: var(--board-bg-color, #252d38); border-bottom: 1px solid #44464d; color: #e6e6e8; font-weight: bold; }
+.tr-cols { overflow-y: hidden; scrollbar-gutter: stable; padding: 6px 0; background: var(--board-bg-color, #252d38); border-bottom: 1px solid #44464d; color: #e6e6e8; font-weight: bold; }
 .tr-row { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); line-height: 1.7; }
 .tr-n { color: #66686d; font-size: 0.75rem; text-align: right; padding-top: 3px; }
 .tr-sp { display: block; color: #30a9de; font-size: 0.78rem; line-height: 1.4; }
@@ -306,7 +309,8 @@ li.fa-key strong { color: #e6e6e8; }
 .tr-empty { color: #8a8a8a; }
 @media (max-width: 767px) {
   .tr-wrap { grid-template-columns: 1fr; }
-  .tr-side { position: static; max-height: 40vh; }
+  .tr-side { height: auto; min-height: 0; max-height: 40vh; }
+  .tr-main { height: 80vh; }
   .tr-cols, .tr-row { grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1fr); gap: 0 8px; }
   .tr-bar-num { min-width: 0; }
 }

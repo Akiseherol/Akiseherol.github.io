@@ -27,7 +27,7 @@
 <meta property="og:description" content="读取中…                           #初翻（GPT6 sol）润色                   (function () {   var $ &#x3D; function (id) { return document.getElementById(id); };   var BASE &#x3D; &#39;&#x2F;translate&#x2F;data&#x2F;&#39;;   var idx &#x3D; null,">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-03T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-04T12:13:47.755Z">
+<meta property="article:modified_time" content="2026-12-04T13:42:12.008Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -446,6 +446,7 @@
     $('tr-rows').innerHTML = '<p class="tr-empty">读取中…</p>';
     fetch(BASE + id + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (rows) {
       if (cur !== id) return;
+      $('tr-rows').scrollTop = 0;
       $('tr-rows').innerHTML = rows.map(function (x, i) {
         var sp = x[0] ? '<span class="tr-sp">' + esc(x[0]) + '</span>' : '';
         var has = x.length > 2;
