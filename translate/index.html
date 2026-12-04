@@ -27,7 +27,7 @@
 <meta property="og:description" content="读取中…                           #初翻（GPT6 sol）润色                   (function () {   var $ &#x3D; function (id) { return document.getElementById(id); };   var BASE &#x3D; &#39;&#x2F;translate&#x2F;data&#x2F;&#39;;   var idx &#x3D; null,">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-03T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-03T22:59:13.060Z">
+<meta property="article:modified_time" content="2026-12-04T12:13:47.755Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -461,7 +461,7 @@
     var nfirst = 0, nall = 0;
     d.routes.forEach(function (r) { r.files.forEach(function (f) { nall++; if (f.first) nfirst++; }); });
     $('tr-summary').innerHTML = bar('初翻', d.first, d.total, 'first') + bar('润色', d.polished, d.total, 'pol') +
-      '<p class="tr-note">已初翻 ' + nfirst + ' / ' + nall + ' 个章节 · 更新于 ' + d.updated + '。初翻用 GPT6 sol（High 推理档）完成，润色由人工与 Gemini 网页版逐句探讨分析后修改。</p>';
+      '<p class="tr-note">已初翻 ' + nfirst + ' / ' + nall + ' 个章节 · 更新于 ' + d.updated + '。初翻用 GPT6 sol（High 推理档）完成，润色由人工与 Gemini 网页版讨论分析后完成。</p>';
     renderSide();
     open(location.hash.slice(1));
   }).catch(function () { $('tr-summary').textContent = '进度数据读取失败，请刷新重试。'; });
