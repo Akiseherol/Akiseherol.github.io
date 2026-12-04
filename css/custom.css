@@ -281,6 +281,11 @@ li.fa-key strong { color: #e6e6e8; }
 .tr-side { height: calc(100vh - 110px); min-height: 360px; overflow-y: auto; padding-right: 4px; }
 .tr-main { display: flex; flex-direction: column; height: calc(100vh - 110px); min-height: 360px; }
 .tr-rows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
+/* 两个框的滚动条加粗（主题默认很细，不好点）；列标题也留同样宽的位置，保证和正文对齐 */
+.tr-side::-webkit-scrollbar, .tr-rows::-webkit-scrollbar, .tr-cols::-webkit-scrollbar { width: 14px; }
+.tr-side::-webkit-scrollbar-track, .tr-rows::-webkit-scrollbar-track { background: #1f2329; border-radius: 7px; }
+.tr-side::-webkit-scrollbar-thumb, .tr-rows::-webkit-scrollbar-thumb { background: #5a6270; border-radius: 7px; border: 2px solid #1f2329; min-height: 40px; }
+.tr-side::-webkit-scrollbar-thumb:hover, .tr-rows::-webkit-scrollbar-thumb:hover { background: #7d8898; }
 .tr-route { margin-bottom: 6px; }
 .tr-route summary { display: flex; justify-content: space-between; gap: 6px; cursor: pointer; padding: 4px 6px; border-radius: 6px; background: #26272b; color: #e6e6e8; font-size: 0.88rem; }
 .tr-route summary em { font-style: normal; color: #8a8a8a; }
