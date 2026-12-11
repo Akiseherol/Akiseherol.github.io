@@ -29,7 +29,7 @@
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7Bsrc(">
 <meta property="article:published_time" content="2026-12-11T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-11T14:26:02.474Z">
+<meta property="article:modified_time" content="2026-12-11T14:32:31.322Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
@@ -523,7 +523,7 @@
     const books = [
         {
             id: 'magicu4koma-1', category: 'comic',
-            title: 'マジキュー4コマ FORTUNE ARTERIAL ①', meta: '汉化 · 112 页',
+            title: 'Fortune Arterial四格漫画集', vol: '第一卷', meta: '汉化 · 112 页',
             pages: 112, start: 0, v: 2, h: 3429, sizes: { cover: 3374, back: 3408 }
         }
     ];
@@ -531,8 +531,8 @@
     const grid = document.getElementById('res-grid');
     grid.innerHTML = books.map((b, i) => `
         <div class="res-book" data-category="${b.category}" data-i="${i}">
-            <div class="res-cover"><img src="${R2}${b.id}/thumb/cover.jpg?v=${b.v}" alt="${b.title}" loading="lazy"></div>
-            <div class="res-name">${b.title}</div>
+            <div class="res-cover"><img src="${R2}${b.id}/thumb/cover.jpg?v=${b.v}" alt="${b.title} ${b.vol}" loading="lazy"></div>
+            <div class="res-name">${b.title}<br>${b.vol}</div>
             <div class="res-meta">${b.meta}</div>
         </div>`).join('');
 
@@ -617,7 +617,7 @@
         names.push('back');
         spreads = [];
         setMode(startIdx);
-        $('rd-title').textContent = book.title;
+        $('rd-title').textContent = book.title + ' ' + book.vol;
         reader.classList.add('open');
         document.body.classList.add('reader-open');
         if (location.hash !== '#' + book.id) history.replaceState(null, '', '#' + book.id);
@@ -672,7 +672,7 @@
             src: src('full', n),
             msrc: src('web', n),
             w: 2400, h: book.sizes[n] || book.h,
-            description: book.title + ' · ' + (n === 'cover' || n === 'back' || n === '000' ? label(n) : '第 ' + label(n) + ' 页')
+            description: book.title + ' ' + book.vol + ' · ' + (n === 'cover' || n === 'back' || n === '000' ? label(n) : '第 ' + label(n) + ' 页')
         }));
         if (lightbox) lightbox.destroy();
         lightbox = new PhotoSwipeLightbox({
