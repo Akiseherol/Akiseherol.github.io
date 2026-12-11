@@ -66,8 +66,13 @@
 <meta property="og:image" content="https://fortune-arterial.com/img/mandarake/e267985.jpg">
 <meta property="og:image" content="https://fortune-arterial.com/img/mandarake/e257557.jpg">
 <meta property="og:image" content="https://fortune-arterial.com/img/mandarake/e270373.jpg">
+<meta property="og:image" content="https://img.fortune-arterial.com/cel/settei/thumb/001_001_.jpg">
+<meta property="og:image" content="https://img.fortune-arterial.com/cel/settei/thumb/115_A02_erika_04.jpg">
+<meta property="og:image" content="https://img.fortune-arterial.com/cel/settei/thumb/030_03A_A02_erika_04.jpg">
+<meta property="og:image" content="https://img.fortune-arterial.com/cel/settei/thumb/172_K21_kagurasuzu.jpg">
+<meta property="og:image" content="https://img.fortune-arterial.com/cel/settei/thumb/185_185.jpg">
 <meta property="article:published_time" content="2026-08-27T08:33:23.000Z">
-<meta property="article:modified_time" content="2026-12-01T00:21:42.782Z">
+<meta property="article:modified_time" content="2026-12-10T11:23:41.440Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://img.fortune-arterial.com/cel/1_haruna/thumb/1_haruna_0_thumb.jpg">
@@ -202,6 +207,18 @@
           
           
             <li class="nav-item">
+              <a class="nav-link" href="/resources/" target="_self">
+                <i class="iconfont icon-books"></i>
+                <span>资源</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
               <a class="nav-link" href="/translate/" target="_self">
                 <i class="iconfont icon-pen"></i>
                 <span>汉化</span>
@@ -310,6 +327,20 @@
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-brush"></i>
                   <span>动画原画</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/resources/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-books"></i>
+                  <span>资源</span>
                 </div>
               </a>
             </div>
@@ -562,6 +593,19 @@ aspect-ratio: 16 / 9;
 object-fit: cover;
 display: block;
 }
+/* 色彩设定集：设定图是白底宽图，完整显示不裁切 */
+#cels-settei .cels-card img, #cels-settei .cels-sub-card img {
+width: 100%;
+aspect-ratio: 5 / 3;
+object-fit: contain;
+background: #fff;
+}
+.cels-settei-note {
+text-align: center;
+color: #999;
+font-size: 14px;
+margin: 0 0 18px;
+}
 .cels-sub-card p {
 margin: 6px 0;
 font-size: 12px;
@@ -612,6 +656,7 @@ object-fit: contain !important;
 <div class="cels-tabs">
 <button class="cels-tab-btn active" onclick="switchCelTab(event, 'cels-static')">原画线稿</button>
 <button class="cels-tab-btn" onclick="switchCelTab(event, 'cels-anime')">动态 GIF</button>
+<button class="cels-tab-btn" onclick="switchCelTab(event, 'cels-settei')">色彩设定集</button>
 </div>
 
 <div id="cels-static" class="cels-content active">
@@ -797,10 +842,240 @@ object-fit: contain !important;
 </div>
 </div>
 </div>
+
+<div id="cels-settei" class="cels-content">
+<p class="cels-settei-note">TV 动画《FORTUNE ARTERIAL 赤い約束》色彩设定（共 193 张），可作为上色和配色参考。点图片放大看原图。</p>
+<div class="cels-grid">
+<div class="cels-card" onclick="toggleCelBlock(this, 'settei_front')">
+<img src="https://img.fortune-arterial.com/cel/settei/thumb/001_001_.jpg" srcset="/img/loading.gif" lazyload decoding="async" alt="卷首 · 注意事项" data-no-lazy />
+<p>卷首 · 注意事项（10）▼</p>
+</div>
+<div class="cels-card" onclick="toggleCelBlock(this, 'settei_chara')">
+<img src="https://img.fortune-arterial.com/cel/settei/thumb/115_A02_erika_04.jpg" srcset="/img/loading.gif" lazyload decoding="async" alt="角色色彩设定" data-no-lazy />
+<p>角色色彩设定（54）▼</p>
+</div>
+<div class="cels-card" onclick="toggleCelBlock(this, 'settei_scene')">
+<img src="https://img.fortune-arterial.com/cel/settei/thumb/030_03A_A02_erika_04.jpg" srcset="/img/loading.gif" lazyload decoding="async" alt="各场景配色" data-no-lazy />
+<p>各场景配色（99）▼</p>
+</div>
+<div class="cels-card" onclick="toggleCelBlock(this, 'settei_props')">
+<img src="https://img.fortune-arterial.com/cel/settei/thumb/172_K21_kagurasuzu.jpg" srcset="/img/loading.gif" lazyload decoding="async" alt="道具 · 小物" data-no-lazy />
+<p>道具 · 小物（19）▼</p>
+</div>
+<div class="cels-card" onclick="toggleCelBlock(this, 'settei_other')">
+<img src="https://img.fortune-arterial.com/cel/settei/thumb/185_185.jpg" srcset="/img/loading.gif" lazyload decoding="async" alt="其他" data-no-lazy />
+<p>其他（11）▼</p>
+</div>
+</div>
+</div>
 </div>
 
 <script>
 const staticDataSets = {
+// 色彩设定集（cel/settei/，原图 PNG，缩略图在 thumb/）
+settei_front: [
+{ url: "https://img.fortune-arterial.com/cel/settei/001_001_.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/001_001_.jpg", title: "001", w: 1600, h: 960, description: "001_001_" },
+{ url: "https://img.fortune-arterial.com/cel/settei/002_002_.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/002_002_.jpg", title: "002", w: 1600, h: 960, description: "002_002_" },
+{ url: "https://img.fortune-arterial.com/cel/settei/003_003_.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/003_003_.jpg", title: "003", w: 1600, h: 960, description: "003_003_" },
+{ url: "https://img.fortune-arterial.com/cel/settei/004_00_scan_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/004_00_scan_1.jpg", title: "00_scan_1", w: 3000, h: 1800, description: "004_00_scan_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/005_00_scan_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/005_00_scan_2.jpg", title: "00_scan_2", w: 3000, h: 1800, description: "005_00_scan_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/006_01_attention_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/006_01_attention_1.jpg", title: "01_attention_1", w: 3000, h: 1800, description: "006_01_attention_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/007_01_attention_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/007_01_attention_2.jpg", title: "01_attention_2", w: 3000, h: 1800, description: "007_01_attention_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/008_01_attention_3.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/008_01_attention_3.jpg", title: "01_attention_3", w: 3000, h: 1800, description: "008_01_attention_3" },
+{ url: "https://img.fortune-arterial.com/cel/settei/009_01_attention_3_.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/009_01_attention_3_.jpg", title: "01_attention_3", w: 3000, h: 1800, description: "009_01_attention_3_" },
+{ url: "https://img.fortune-arterial.com/cel/settei/010_01_attention_3_.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/010_01_attention_3_.jpg", title: "01_attention_3", w: 3000, h: 1800, description: "010_01_attention_3_" }
+],
+settei_chara: [
+{ url: "https://img.fortune-arterial.com/cel/settei/110_A01_kouhei_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/110_A01_kouhei_01.jpg", title: "孝平 01", w: 3000, h: 1800, description: "110_A01_kouhei_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/111_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/111_A01_kouhei_06.jpg", title: "孝平 06", w: 3000, h: 1800, description: "111_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/112_A01_kouhei_07.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/112_A01_kouhei_07.jpg", title: "孝平 07", w: 3000, h: 1800, description: "112_A01_kouhei_07" },
+{ url: "https://img.fortune-arterial.com/cel/settei/113_A01_kouhei_kid.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/113_A01_kouhei_kid.jpg", title: "孝平 kid", w: 3000, h: 1800, description: "113_A01_kouhei_kid" },
+{ url: "https://img.fortune-arterial.com/cel/settei/114_A02_erika_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/114_A02_erika_01.jpg", title: "瑛里华 01", w: 3000, h: 1800, description: "114_A02_erika_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/115_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/115_A02_erika_04.jpg", title: "瑛里华 04", w: 3000, h: 1800, description: "115_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/116_A02_erika_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/116_A02_erika_06.jpg", title: "瑛里华 06", w: 3000, h: 1800, description: "116_A02_erika_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/117_A02_erika_V.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/117_A02_erika_V.jpg", title: "瑛里华 V", w: 3000, h: 1800, description: "117_A02_erika_V" },
+{ url: "https://img.fortune-arterial.com/cel/settei/118_A02_erika_kid.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/118_A02_erika_kid.jpg", title: "瑛里华 kid", w: 3000, h: 1800, description: "118_A02_erika_kid" },
+{ url: "https://img.fortune-arterial.com/cel/settei/119_A02_erika_mant.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/119_A02_erika_mant.jpg", title: "瑛里华 mant", w: 3000, h: 1800, description: "119_A02_erika_mant" },
+{ url: "https://img.fortune-arterial.com/cel/settei/120_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/120_A03_iori_02.jpg", title: "伊织 02", w: 3000, h: 1800, description: "120_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/121_A03_iori_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/121_A03_iori_03.jpg", title: "伊织 03", w: 3000, h: 1800, description: "121_A03_iori_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/122_A04_haruna_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/122_A04_haruna_01.jpg", title: "阳菜 01", w: 3000, h: 1800, description: "122_A04_haruna_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/123_A04_haruna_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/123_A04_haruna_04.jpg", title: "阳菜 04", w: 3000, h: 1800, description: "123_A04_haruna_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/124_A04_haruna_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/124_A04_haruna_05.jpg", title: "阳菜 05", w: 3000, h: 1800, description: "124_A04_haruna_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/125_A04_haruna_kid.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/125_A04_haruna_kid.jpg", title: "阳菜 kid", w: 3000, h: 1800, description: "125_A04_haruna_kid" },
+{ url: "https://img.fortune-arterial.com/cel/settei/126_A05_kanade_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/126_A05_kanade_01.jpg", title: "奏 01", w: 3000, h: 1800, description: "126_A05_kanade_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/127_A05_kanade_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/127_A05_kanade_04.jpg", title: "奏 04", w: 3000, h: 1800, description: "127_A05_kanade_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/128_A05_kanade_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/128_A05_kanade_05.jpg", title: "奏 05", w: 3000, h: 1800, description: "128_A05_kanade_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/129_A05_kanade_kid.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/129_A05_kanade_kid.jpg", title: "奏 kid", w: 3000, h: 1800, description: "129_A05_kanade_kid" },
+{ url: "https://img.fortune-arterial.com/cel/settei/130_A06_shiro_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/130_A06_shiro_01.jpg", title: "白 01", w: 3000, h: 1800, description: "130_A06_shiro_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/131_A06_shiro_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/131_A06_shiro_02.jpg", title: "白 02", w: 3000, h: 1800, description: "131_A06_shiro_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/132_A06_shiro_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/132_A06_shiro_05.jpg", title: "白 05", w: 3000, h: 1800, description: "132_A06_shiro_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/133_A06_shiro_mai.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/133_A06_shiro_mai.jpg", title: "白 mai", w: 3000, h: 1800, description: "133_A06_shiro_mai" },
+{ url: "https://img.fortune-arterial.com/cel/settei/134_A07_seiichirou_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/134_A07_seiichirou_01.jpg", title: "征一郎 01", w: 3000, h: 1800, description: "134_A07_seiichirou_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/135_A07_seiichirou_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/135_A07_seiichirou_02.jpg", title: "征一郎 02", w: 3000, h: 1800, description: "135_A07_seiichirou_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/136_A07_seiichirou_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/136_A07_seiichirou_03.jpg", title: "征一郎 03", w: 3000, h: 1800, description: "136_A07_seiichirou_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/137_A07_seiichirou_mai.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/137_A07_seiichirou_mai.jpg", title: "征一郎 mai", w: 3000, h: 1800, description: "137_A07_seiichirou_mai" },
+{ url: "https://img.fortune-arterial.com/cel/settei/138_A08_kiriha_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/138_A08_kiriha_01.jpg", title: "桐叶 01", w: 3000, h: 1800, description: "138_A08_kiriha_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/139_A08_kiriha_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/139_A08_kiriha_02.jpg", title: "桐叶 02", w: 3000, h: 1800, description: "139_A08_kiriha_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/140_A08_kiriha_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/140_A08_kiriha_03.jpg", title: "桐叶 03", w: 3000, h: 1800, description: "140_A08_kiriha_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/141_A08_kiriha_mant.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/141_A08_kiriha_mant.jpg", title: "桐叶 mant", w: 3000, h: 1800, description: "141_A08_kiriha_mant" },
+{ url: "https://img.fortune-arterial.com/cel/settei/142_A09_tukasa_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/142_A09_tukasa_01.jpg", title: "司 01", w: 3000, h: 1800, description: "142_A09_tukasa_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/143_A09_tukasa_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/143_A09_tukasa_04.jpg", title: "司 04", w: 3000, h: 1800, description: "143_A09_tukasa_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/144_A09_tukasa_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/144_A09_tukasa_05.jpg", title: "司 05", w: 3000, h: 1800, description: "144_A09_tukasa_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/145_A09_tukasa_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/145_A09_tukasa_06.jpg", title: "司 06", w: 3000, h: 1800, description: "145_A09_tukasa_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/146_A10_sister_amaike.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/146_A10_sister_amaike.jpg", title: "天池修女", w: 3000, h: 1800, description: "146_A10_sister_amaike" },
+{ url: "https://img.fortune-arterial.com/cel/settei/147_A11_tetujin.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/147_A11_tetujin.jpg", title: "铁人", w: 3000, h: 1800, description: "147_A11_tetujin" },
+{ url: "https://img.fortune-arterial.com/cel/settei/148_A12_aoto.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/148_A12_aoto.jpg", title: "青砥", w: 3000, h: 1800, description: "148_A12_aoto" },
+{ url: "https://img.fortune-arterial.com/cel/settei/149_A13_boys.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/149_A13_boys.jpg", title: "男生们", w: 3000, h: 1800, description: "149_A13_boys" },
+{ url: "https://img.fortune-arterial.com/cel/settei/150_A14_girls.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/150_A14_girls.jpg", title: "女生们", w: 3000, h: 1800, description: "150_A14_girls" },
+{ url: "https://img.fortune-arterial.com/cel/settei/151_A15_students_B.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/151_A15_students_B.jpg", title: "男学生", w: 3000, h: 1800, description: "151_A15_students_B" },
+{ url: "https://img.fortune-arterial.com/cel/settei/152_A16_students_G.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/152_A16_students_G.jpg", title: "女学生", w: 3000, h: 1800, description: "152_A16_students_G" },
+{ url: "https://img.fortune-arterial.com/cel/settei/153_A17_boy_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/153_A17_boy_uniform_02.jpg", title: "男生制服 02", w: 3000, h: 1800, description: "153_A17_boy_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/154_A18_girl_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/154_A18_girl_uniform_02.jpg", title: "女生制服 02", w: 3000, h: 1800, description: "154_A18_girl_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/155_A22_bucyou.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/155_A22_bucyou.jpg", title: "部长", w: 3000, h: 1800, description: "155_A22_bucyou" },
+{ url: "https://img.fortune-arterial.com/cel/settei/156_A24_kaya_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/156_A24_kaya_1.jpg", title: "伽耶 1", w: 3000, h: 1800, description: "156_A24_kaya_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/157_A24_kaya_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/157_A24_kaya_2.jpg", title: "伽耶 2", w: 3000, h: 1800, description: "157_A24_kaya_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/158_A24_kaya_3.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/158_A24_kaya_3.jpg", title: "伽耶 3", w: 3000, h: 1800, description: "158_A24_kaya_3" },
+{ url: "https://img.fortune-arterial.com/cel/settei/159_A27_engeki.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/159_A27_engeki.jpg", title: "演剧部", w: 3000, h: 1800, description: "159_A27_engeki" },
+{ url: "https://img.fortune-arterial.com/cel/settei/160_B01_wataridori.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/160_B01_wataridori.jpg", title: "候鸟", w: 3000, h: 1800, description: "160_B01_wataridori" },
+{ url: "https://img.fortune-arterial.com/cel/settei/161_B02_yukimaru.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/161_B02_yukimaru.jpg", title: "雪丸", w: 3000, h: 1800, description: "161_B02_yukimaru" },
+{ url: "https://img.fortune-arterial.com/cel/settei/162_B03_master_A.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/162_B03_master_A.jpg", title: "店长", w: 3000, h: 1800, description: "162_B03_master_A" },
+{ url: "https://img.fortune-arterial.com/cel/settei/163_B04_neneko.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/163_B04_neneko.jpg", title: "猫", w: 3000, h: 1800, description: "163_B04_neneko" }
+],
+settei_scene: [
+{ url: "https://img.fortune-arterial.com/cel/settei/011_02A_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/011_02A_A01_kouhei_06.jpg", title: "#02A 孝平 06", w: 3000, h: 1800, description: "011_02A_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/012_02A_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/012_02A_A02_erika_04.jpg", title: "#02A 瑛里华 04", w: 3000, h: 1800, description: "012_02A_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/013_02A_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/013_02A_A03_iori_02.jpg", title: "#02A 伊织 02", w: 3000, h: 1800, description: "013_02A_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/014_02A_A04_haruna_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/014_02A_A04_haruna_04.jpg", title: "#02A 阳菜 04", w: 3000, h: 1800, description: "014_02A_A04_haruna_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/015_02A_A05_kanade_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/015_02A_A05_kanade_04.jpg", title: "#02A 奏 04", w: 3000, h: 1800, description: "015_02A_A05_kanade_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/016_02A_A15_students_B.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/016_02A_A15_students_B.jpg", title: "#02A 男学生", w: 3000, h: 1800, description: "016_02A_A15_students_B" },
+{ url: "https://img.fortune-arterial.com/cel/settei/017_02A_A16_students_G.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/017_02A_A16_students_G.jpg", title: "#02A 女学生", w: 3000, h: 1800, description: "017_02A_A16_students_G" },
+{ url: "https://img.fortune-arterial.com/cel/settei/018_02A_A17_boy_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/018_02A_A17_boy_uniform_02.jpg", title: "#02A 男生制服 02", w: 3000, h: 1800, description: "018_02A_A17_boy_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/019_02A_A18_girl_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/019_02A_A18_girl_uniform_02.jpg", title: "#02A 女生制服 02", w: 3000, h: 1800, description: "019_02A_A18_girl_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/020_02A_B01_wataridori.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/020_02A_B01_wataridori.jpg", title: "#02A 候鸟", w: 3000, h: 1800, description: "020_02A_B01_wataridori" },
+{ url: "https://img.fortune-arterial.com/cel/settei/021_02C_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/021_02C_A01_kouhei_06.jpg", title: "#02C 孝平 06", w: 3000, h: 1800, description: "021_02C_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/022_02C_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/022_02C_A02_erika_04.jpg", title: "#02C 瑛里华 04", w: 3000, h: 1800, description: "022_02C_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/023_02C_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/023_02C_A03_iori_02.jpg", title: "#02C 伊织 02", w: 3000, h: 1800, description: "023_02C_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/024_02C_A06_shiro_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/024_02C_A06_shiro_05.jpg", title: "#02C 白 05", w: 3000, h: 1800, description: "024_02C_A06_shiro_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/025_02C_A07_seiichirou_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/025_02C_A07_seiichirou_02.jpg", title: "#02C 征一郎 02", w: 3000, h: 1800, description: "025_02C_A07_seiichirou_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/026_02C_A14_girls.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/026_02C_A14_girls.jpg", title: "#02C 女生们", w: 3000, h: 1800, description: "026_02C_A14_girls" },
+{ url: "https://img.fortune-arterial.com/cel/settei/027_02C_A16_students_G.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/027_02C_A16_students_G.jpg", title: "#02C 女学生", w: 3000, h: 1800, description: "027_02C_A16_students_G" },
+{ url: "https://img.fortune-arterial.com/cel/settei/028_02C_A18_girl_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/028_02C_A18_girl_uniform_02.jpg", title: "#02C 女生制服 02", w: 3000, h: 1800, description: "028_02C_A18_girl_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/029_03A_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/029_03A_A01_kouhei_06.jpg", title: "#03A 孝平 06", w: 3000, h: 1800, description: "029_03A_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/030_03A_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/030_03A_A02_erika_04.jpg", title: "#03A 瑛里华 04", w: 3000, h: 1800, description: "030_03A_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/031_03A_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/031_03A_A03_iori_02.jpg", title: "#03A 伊织 02", w: 3000, h: 1800, description: "031_03A_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/032_03A_A04_haruna_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/032_03A_A04_haruna_04.jpg", title: "#03A 阳菜 04", w: 3000, h: 1800, description: "032_03A_A04_haruna_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/033_03A_A05_kanade_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/033_03A_A05_kanade_04.jpg", title: "#03A 奏 04", w: 3000, h: 1800, description: "033_03A_A05_kanade_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/034_03A_A06_shiro_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/034_03A_A06_shiro_05.jpg", title: "#03A 白 05", w: 3000, h: 1800, description: "034_03A_A06_shiro_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/035_03A_A07_seiichirou_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/035_03A_A07_seiichirou_02.jpg", title: "#03A 征一郎 02", w: 3000, h: 1800, description: "035_03A_A07_seiichirou_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/036_03A_A08_kiriha_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/036_03A_A08_kiriha_02.jpg", title: "#03A 桐叶 02", w: 3000, h: 1800, description: "036_03A_A08_kiriha_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/037_03A_A09_tukasa_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/037_03A_A09_tukasa_04.jpg", title: "#03A 司 04", w: 3000, h: 1800, description: "037_03A_A09_tukasa_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/038_03A_A10_sister_amaike.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/038_03A_A10_sister_amaike.jpg", title: "#03A 天池修女", w: 3000, h: 1800, description: "038_03A_A10_sister_amaike" },
+{ url: "https://img.fortune-arterial.com/cel/settei/039_03A_A15_students_B.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/039_03A_A15_students_B.jpg", title: "#03A 男学生", w: 3000, h: 1800, description: "039_03A_A15_students_B" },
+{ url: "https://img.fortune-arterial.com/cel/settei/040_03A_A16_students_G.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/040_03A_A16_students_G.jpg", title: "#03A 女学生", w: 3000, h: 1800, description: "040_03A_A16_students_G" },
+{ url: "https://img.fortune-arterial.com/cel/settei/041_03A_A17_boy_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/041_03A_A17_boy_uniform_02.jpg", title: "#03A 男生制服 02", w: 3000, h: 1800, description: "041_03A_A17_boy_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/042_03A_A18_girl_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/042_03A_A18_girl_uniform_02.jpg", title: "#03A 女生制服 02", w: 3000, h: 1800, description: "042_03A_A18_girl_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/043_03A_K32_rakkasan_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/043_03A_K32_rakkasan_1.jpg", title: "#03A K32_rakkasan_1", w: 3000, h: 1800, description: "043_03A_K32_rakkasan_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/044_03A_K32_rakkasan_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/044_03A_K32_rakkasan_2.jpg", title: "#03A K32_rakkasan_2", w: 3000, h: 1800, description: "044_03A_K32_rakkasan_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/045_03D_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/045_03D_A01_kouhei_06.jpg", title: "#03D 孝平 06", w: 3000, h: 1800, description: "045_03D_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/046_03D_A03_iori_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/046_03D_A03_iori_03.jpg", title: "#03D 伊织 03", w: 3000, h: 1800, description: "046_03D_A03_iori_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/047_03D_A07_seiichirou_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/047_03D_A07_seiichirou_03.jpg", title: "#03D 征一郎 03", w: 3000, h: 1800, description: "047_03D_A07_seiichirou_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/048_03E_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/048_03E_A01_kouhei_06.jpg", title: "#03E 孝平 06", w: 3000, h: 1800, description: "048_03E_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/049_03E_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/049_03E_A02_erika_04.jpg", title: "#03E 瑛里华 04", w: 3000, h: 1800, description: "049_03E_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/050_03E_A08_kiriha_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/050_03E_A08_kiriha_03.jpg", title: "#03E 桐叶 03", w: 3000, h: 1800, description: "050_03E_A08_kiriha_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/051_03_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/051_03_A01_kouhei_06.jpg", title: "#03 孝平 06", w: 3000, h: 1800, description: "051_03_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/052_03_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/052_03_A02_erika_04.jpg", title: "#03 瑛里华 04", w: 3000, h: 1800, description: "052_03_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/053_03_A02_erika_V.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/053_03_A02_erika_V.jpg", title: "#03 瑛里华 V", w: 3000, h: 1800, description: "053_03_A02_erika_V" },
+{ url: "https://img.fortune-arterial.com/cel/settei/054_03_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/054_03_A03_iori_02.jpg", title: "#03 伊织 02", w: 3000, h: 1800, description: "054_03_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/055_03_A04_haruna_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/055_03_A04_haruna_05.jpg", title: "#03 阳菜 05", w: 3000, h: 1800, description: "055_03_A04_haruna_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/056_03_A07_seiichirou_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/056_03_A07_seiichirou_02.jpg", title: "#03 征一郎 02", w: 3000, h: 1800, description: "056_03_A07_seiichirou_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/057_03_A08_kiriha_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/057_03_A08_kiriha_02.jpg", title: "#03 桐叶 02", w: 3000, h: 1800, description: "057_03_A08_kiriha_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/058_03_A08_kiriha_mant.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/058_03_A08_kiriha_mant.jpg", title: "#03 桐叶 mant", w: 3000, h: 1800, description: "058_03_A08_kiriha_mant" },
+{ url: "https://img.fortune-arterial.com/cel/settei/059_03_A08_kiriha_mant_Hi.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/059_03_A08_kiriha_mant_Hi.jpg", title: "#03 桐叶 mant Hi", w: 3000, h: 1800, description: "059_03_A08_kiriha_mant_Hi" },
+{ url: "https://img.fortune-arterial.com/cel/settei/060_03_A10_sister_amaike.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/060_03_A10_sister_amaike.jpg", title: "#03 天池修女", w: 3000, h: 1800, description: "060_03_A10_sister_amaike" },
+{ url: "https://img.fortune-arterial.com/cel/settei/061_03_A18_girl_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/061_03_A18_girl_uniform_02.jpg", title: "#03 女生制服 02", w: 3000, h: 1800, description: "061_03_A18_girl_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/062_03_K31_flashlight.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/062_03_K31_flashlight.jpg", title: "#03 K31_flashlight", w: 3000, h: 1800, description: "062_03_K31_flashlight" },
+{ url: "https://img.fortune-arterial.com/cel/settei/063_06A_A01_kouhei_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/063_06A_A01_kouhei_01.jpg", title: "#06A 孝平 01", w: 3000, h: 1800, description: "063_06A_A01_kouhei_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/064_06A_A02_erika_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/064_06A_A02_erika_01.jpg", title: "#06A 瑛里华 01", w: 3000, h: 1800, description: "064_06A_A02_erika_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/065_06A_K01_kousyou.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/065_06A_K01_kousyou.jpg", title: "#06A K01_kousyou", w: 3000, h: 1800, description: "065_06A_K01_kousyou" },
+{ url: "https://img.fortune-arterial.com/cel/settei/066_06B_A03_iori_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/066_06B_A03_iori_01.jpg", title: "#06B 伊织 01", w: 3000, h: 1800, description: "066_06B_A03_iori_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/067_06B_A07_seiichirou_01.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/067_06B_A07_seiichirou_01.jpg", title: "#06B 征一郎 01", w: 3000, h: 1800, description: "067_06B_A07_seiichirou_01" },
+{ url: "https://img.fortune-arterial.com/cel/settei/068_06B_K14_iori_hankati.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/068_06B_K14_iori_hankati.jpg", title: "#06B K14_iori_hankati", w: 3000, h: 1800, description: "068_06B_K14_iori_hankati" },
+{ url: "https://img.fortune-arterial.com/cel/settei/069_08B_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/069_08B_A01_kouhei_06.jpg", title: "#08B 孝平 06", w: 3000, h: 1800, description: "069_08B_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/070_08B_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/070_08B_A02_erika_04.jpg", title: "#08B 瑛里华 04", w: 3000, h: 1800, description: "070_08B_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/071_08B_A02_erika_V.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/071_08B_A02_erika_V.jpg", title: "#08B 瑛里华 V", w: 3000, h: 1800, description: "071_08B_A02_erika_V" },
+{ url: "https://img.fortune-arterial.com/cel/settei/072_08B_A02_erika_mant.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/072_08B_A02_erika_mant.jpg", title: "#08B 瑛里华 mant", w: 3000, h: 1800, description: "072_08B_A02_erika_mant" },
+{ url: "https://img.fortune-arterial.com/cel/settei/073_11_A04_haruna_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/073_11_A04_haruna_05.jpg", title: "#11 阳菜 05", w: 3000, h: 1800, description: "073_11_A04_haruna_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/074_11_K12_letter_box.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/074_11_K12_letter_box.jpg", title: "#11 K12_letter_box", w: 3000, h: 1800, description: "074_11_K12_letter_box" },
+{ url: "https://img.fortune-arterial.com/cel/settei/075_12B_A07_seiichirou_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/075_12B_A07_seiichirou_02.jpg", title: "#12B 征一郎 02", w: 3000, h: 1800, description: "075_12B_A07_seiichirou_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/076_12B_A24_kaya_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/076_12B_A24_kaya_1.jpg", title: "#12B 伽耶 1", w: 3000, h: 1800, description: "076_12B_A24_kaya_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/077_12B_A24_kaya_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/077_12B_A24_kaya_2.jpg", title: "#12B 伽耶 2", w: 3000, h: 1800, description: "077_12B_A24_kaya_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/078_12B_A24_kaya_3.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/078_12B_A24_kaya_3.jpg", title: "#12B 伽耶 3", w: 3000, h: 1800, description: "078_12B_A24_kaya_3" },
+{ url: "https://img.fortune-arterial.com/cel/settei/079_12C_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/079_12C_A01_kouhei_06.jpg", title: "#12C 孝平 06", w: 3000, h: 1800, description: "079_12C_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/080_12C_A03_iori_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/080_12C_A03_iori_03.jpg", title: "#12C 伊织 03", w: 3000, h: 1800, description: "080_12C_A03_iori_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/081_12C_A07_seiichirou_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/081_12C_A07_seiichirou_03.jpg", title: "#12C 征一郎 03", w: 3000, h: 1800, description: "081_12C_A07_seiichirou_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/082_12C_A08_kiriha_03.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/082_12C_A08_kiriha_03.jpg", title: "#12C 桐叶 03", w: 3000, h: 1800, description: "082_12C_A08_kiriha_03" },
+{ url: "https://img.fortune-arterial.com/cel/settei/083_12C_A24_kaya_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/083_12C_A24_kaya_1.jpg", title: "#12C 伽耶 1", w: 3000, h: 1800, description: "083_12C_A24_kaya_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/084_12C_A24_kaya_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/084_12C_A24_kaya_2.jpg", title: "#12C 伽耶 2", w: 3000, h: 1800, description: "084_12C_A24_kaya_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/085_18A_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/085_18A_A01_kouhei_06.jpg", title: "#18A 孝平 06", w: 3000, h: 1800, description: "085_18A_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/086_18A_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/086_18A_A02_erika_04.jpg", title: "#18A 瑛里华 04", w: 3000, h: 1800, description: "086_18A_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/087_18A_A02_erika_V.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/087_18A_A02_erika_V.jpg", title: "#18A 瑛里华 V", w: 3000, h: 1800, description: "087_18A_A02_erika_V" },
+{ url: "https://img.fortune-arterial.com/cel/settei/088_18A_A04_haruna_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/088_18A_A04_haruna_05.jpg", title: "#18A 阳菜 05", w: 3000, h: 1800, description: "088_18A_A04_haruna_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/089_19_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/089_19_A02_erika_04.jpg", title: "#19 瑛里华 04", w: 3000, h: 1800, description: "089_19_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/090_19_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/090_19_A03_iori_02.jpg", title: "#19 伊织 02", w: 3000, h: 1800, description: "090_19_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/091_23_03A_K32_rakkasan_2.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/091_23_03A_K32_rakkasan_2.jpg", title: "23_03A_K32_rakkasan_2", w: 3000, h: 1800, description: "091_23_03A_K32_rakkasan_2" },
+{ url: "https://img.fortune-arterial.com/cel/settei/092_23_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/092_23_A01_kouhei_06.jpg", title: "#23 孝平 06", w: 3000, h: 1800, description: "092_23_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/093_23_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/093_23_A02_erika_04.jpg", title: "#23 瑛里华 04", w: 3000, h: 1800, description: "093_23_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/094_23_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/094_23_A03_iori_02.jpg", title: "#23 伊织 02", w: 3000, h: 1800, description: "094_23_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/095_23_A04_haruna_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/095_23_A04_haruna_04.jpg", title: "#23 阳菜 04", w: 3000, h: 1800, description: "095_23_A04_haruna_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/096_23_A05_kanade_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/096_23_A05_kanade_04.jpg", title: "#23 奏 04", w: 3000, h: 1800, description: "096_23_A05_kanade_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/097_23_A06_shiro_05.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/097_23_A06_shiro_05.jpg", title: "#23 白 05", w: 3000, h: 1800, description: "097_23_A06_shiro_05" },
+{ url: "https://img.fortune-arterial.com/cel/settei/098_23_A08_kiriha_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/098_23_A08_kiriha_02.jpg", title: "#23 桐叶 02", w: 3000, h: 1800, description: "098_23_A08_kiriha_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/099_23_A09_tukasa_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/099_23_A09_tukasa_04.jpg", title: "#23 司 04", w: 3000, h: 1800, description: "099_23_A09_tukasa_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/100_23_A15_students_B.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/100_23_A15_students_B.jpg", title: "#23 男学生", w: 3000, h: 1800, description: "100_23_A15_students_B" },
+{ url: "https://img.fortune-arterial.com/cel/settei/101_23_A16_students_G.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/101_23_A16_students_G.jpg", title: "#23 女学生", w: 3000, h: 1800, description: "101_23_A16_students_G" },
+{ url: "https://img.fortune-arterial.com/cel/settei/102_23_A17_boy_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/102_23_A17_boy_uniform_02.jpg", title: "#23 男生制服 02", w: 3000, h: 1800, description: "102_23_A17_boy_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/103_23_A18_girl_uniform_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/103_23_A18_girl_uniform_02.jpg", title: "#23 女生制服 02", w: 3000, h: 1800, description: "103_23_A18_girl_uniform_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/104_23_K32_rakkasan_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/104_23_K32_rakkasan_1.jpg", title: "#23 K32_rakkasan_1", w: 3000, h: 1800, description: "104_23_K32_rakkasan_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/105_25_A01_kouhei_06.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/105_25_A01_kouhei_06.jpg", title: "#25 孝平 06", w: 3000, h: 1800, description: "105_25_A01_kouhei_06" },
+{ url: "https://img.fortune-arterial.com/cel/settei/106_25_A03_iori_02.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/106_25_A03_iori_02.jpg", title: "#25 伊织 02", w: 3000, h: 1800, description: "106_25_A03_iori_02" },
+{ url: "https://img.fortune-arterial.com/cel/settei/107_26_A02_erika_04.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/107_26_A02_erika_04.jpg", title: "#26 瑛里华 04", w: 3000, h: 1800, description: "107_26_A02_erika_04" },
+{ url: "https://img.fortune-arterial.com/cel/settei/108_53.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/108_53.jpg", title: "108", w: 3000, h: 3600, description: "108_53" },
+{ url: "https://img.fortune-arterial.com/cel/settei/109_53.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/109_53.jpg", title: "109", w: 3000, h: 3600, description: "109_53" }
+],
+settei_props: [
+{ url: "https://img.fortune-arterial.com/cel/settei/164_K02_bag.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/164_K02_bag.jpg", title: "K02_bag", w: 3000, h: 1800, description: "164_K02_bag" },
+{ url: "https://img.fortune-arterial.com/cel/settei/165_K03_uwabaki.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/165_K03_uwabaki.jpg", title: "K03_uwabaki", w: 3000, h: 1800, description: "165_K03_uwabaki" },
+{ url: "https://img.fortune-arterial.com/cel/settei/166_K04_seal.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/166_K04_seal.jpg", title: "K04_seal", w: 3000, h: 1800, description: "166_K04_seal" },
+{ url: "https://img.fortune-arterial.com/cel/settei/167_K05_dishes.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/167_K05_dishes.jpg", title: "K05_dishes", w: 3000, h: 1800, description: "167_K05_dishes" },
+{ url: "https://img.fortune-arterial.com/cel/settei/168_K06_tray.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/168_K06_tray.jpg", title: "K06_tray", w: 3000, h: 1800, description: "168_K06_tray" },
+{ url: "https://img.fortune-arterial.com/cel/settei/169_K13_teaset_A.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/169_K13_teaset_A.jpg", title: "K13_teaset_A", w: 3000, h: 1800, description: "169_K13_teaset_A" },
+{ url: "https://img.fortune-arterial.com/cel/settei/170_K15_note_PC.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/170_K15_note_PC.jpg", title: "K15_note_PC", w: 3000, h: 1800, description: "170_K15_note_PC" },
+{ url: "https://img.fortune-arterial.com/cel/settei/171_K20_kintuba.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/171_K20_kintuba.jpg", title: "K20_kintuba", w: 3000, h: 1800, description: "171_K20_kintuba" },
+{ url: "https://img.fortune-arterial.com/cel/settei/172_K21_kagurasuzu.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/172_K21_kagurasuzu.jpg", title: "K21_kagurasuzu", w: 3000, h: 1800, description: "172_K21_kagurasuzu" },
+{ url: "https://img.fortune-arterial.com/cel/settei/173_K28_flower_box.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/173_K28_flower_box.jpg", title: "K28_flower_box", w: 3000, h: 1800, description: "173_K28_flower_box" },
+{ url: "https://img.fortune-arterial.com/cel/settei/174_K31_flashlight.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/174_K31_flashlight.jpg", title: "K31_flashlight", w: 3000, h: 1800, description: "174_K31_flashlight" },
+{ url: "https://img.fortune-arterial.com/cel/settei/175_K32_rakkasan_1.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/175_K32_rakkasan_1.jpg", title: "K32_rakkasan_1", w: 3000, h: 1800, description: "175_K32_rakkasan_1" },
+{ url: "https://img.fortune-arterial.com/cel/settei/176_X_mant.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/176_X_mant.jpg", title: "X_mant", w: 1814, h: 1247, description: "176_X_mant" },
+{ url: "https://img.fortune-arterial.com/cel/settei/177_Z_color_box.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/177_Z_color_box.jpg", title: "Z_color_box", w: 3000, h: 1800, description: "177_Z_color_box" },
+{ url: "https://img.fortune-arterial.com/cel/settei/178_chair_A.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/178_chair_A.jpg", title: "chair_A", w: 1600, h: 960, description: "178_chair_A" },
+{ url: "https://img.fortune-arterial.com/cel/settei/179_chair_B.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/179_chair_B.jpg", title: "chair_B", w: 1600, h: 960, description: "179_chair_B" },
+{ url: "https://img.fortune-arterial.com/cel/settei/180_digicame.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/180_digicame.jpg", title: "digicame", w: 1600, h: 960, description: "180_digicame" },
+{ url: "https://img.fortune-arterial.com/cel/settei/181_night_R_A_.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/181_night_R_A_.jpg", title: "night_R_A", w: 2021, h: 1157, description: "181_night_R_A_" },
+{ url: "https://img.fortune-arterial.com/cel/settei/182_skirt_ura.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/182_skirt_ura.jpg", title: "skirt_ura", w: 1600, h: 960, description: "182_skirt_ura" }
+],
+settei_other: [
+{ url: "https://img.fortune-arterial.com/cel/settei/183_183.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/183_183.jpg", title: "183", w: 1600, h: 960, description: "183_183" },
+{ url: "https://img.fortune-arterial.com/cel/settei/184_184.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/184_184.jpg", title: "184", w: 1600, h: 960, description: "184_184" },
+{ url: "https://img.fortune-arterial.com/cel/settei/185_185.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/185_185.jpg", title: "185", w: 1600, h: 960, description: "185_185" },
+{ url: "https://img.fortune-arterial.com/cel/settei/186_186.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/186_186.jpg", title: "186", w: 1600, h: 960, description: "186_186" },
+{ url: "https://img.fortune-arterial.com/cel/settei/187_187.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/187_187.jpg", title: "187", w: 1600, h: 960, description: "187_187" },
+{ url: "https://img.fortune-arterial.com/cel/settei/188_188.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/188_188.jpg", title: "188", w: 1600, h: 960, description: "188_188" },
+{ url: "https://img.fortune-arterial.com/cel/settei/189_189.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/189_189.jpg", title: "189", w: 1600, h: 960, description: "189_189" },
+{ url: "https://img.fortune-arterial.com/cel/settei/190_190.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/190_190.jpg", title: "190", w: 1600, h: 960, description: "190_190" },
+{ url: "https://img.fortune-arterial.com/cel/settei/191_191.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/191_191.jpg", title: "191", w: 1600, h: 960, description: "191_191" },
+{ url: "https://img.fortune-arterial.com/cel/settei/192_192.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/192_192.jpg", title: "192", w: 1600, h: 960, description: "192_192" },
+{ url: "https://img.fortune-arterial.com/cel/settei/193_193.png", thumb: "https://img.fortune-arterial.com/cel/settei/thumb/193_193.jpg", title: "193", w: 1600, h: 960, description: "193_193" }
+],
 nb_e296339: [
 { url: "/img/mandarake/e296339.jpg", title: "原画1", w: 500, h: 353, description: "原画1" }
 ],
@@ -1174,6 +1449,7 @@ subCard.onclick = () => openPhotoSwipe(items, index);
 const imgObj = document.createElement('img');
 imgObj.alt = item.title;
 imgObj.src = item.thumb || item.url;
+imgObj.loading = 'lazy';
 imgObj.setAttribute('data-no-lazy', 'true');
 
 subCard.appendChild(imgObj);
