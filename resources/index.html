@@ -26,13 +26,13 @@
 <meta property="og:site_name" content="Fortune Arterial收藏馆">
 <meta property="og:description" content="#board { margin-top: -2rem !important; padding-top: 25px !important; }     .pswp { z-index: 1000010 !important; }     .pswp__img { object-fit: contain !important; }     .pswp__custom-caption {">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg">
-<meta property="og:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bbook.id%7D/web/$%7BpageName(i)%7D.jpg">
+<meta property="og:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
+<meta property="og:image" content="https://fortune-arterial.com/resources/$%7Bsrc(">
 <meta property="article:published_time" content="2026-12-11T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-11T12:59:50.031Z">
+<meta property="article:modified_time" content="2026-12-11T14:26:02.474Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg">
+<meta name="twitter:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
   
   
   
@@ -518,19 +518,20 @@
 
     const R2 = 'https://img.fortune-arterial.com/comic/';
     // 新加一本：图片放 R2 comic/<id>/web|full|thumb，web 宽 1200、full 宽 2400，页名 cover、001…、back
-    // h 是 full 图（2400 宽）的高度，sizes 里只写和默认不同的页
+    // h 是 full 图（2400 宽）的高度，sizes 里只写和默认不同的页；start 是第一页的页码（有 0 页扉页就写 0）；
+    // 换过图就把 v 加 1，让浏览器重新下载（图片网址会带上 ?v=）
     const books = [
         {
             id: 'magicu4koma-1', category: 'comic',
             title: 'マジキュー4コマ FORTUNE ARTERIAL ①', meta: '汉化 · 112 页',
-            pages: 112, h: 3429, sizes: { cover: 3374, '001': 3403, '109': 3395, back: 3408 }
+            pages: 112, start: 0, v: 2, h: 3429, sizes: { cover: 3374, back: 3408 }
         }
     ];
 
     const grid = document.getElementById('res-grid');
     grid.innerHTML = books.map((b, i) => `
         <div class="res-book" data-category="${b.category}" data-i="${i}">
-            <div class="res-cover"><img src="${R2}${b.id}/thumb/cover.jpg" alt="${b.title}" loading="lazy"></div>
+            <div class="res-cover"><img src="${R2}${b.id}/thumb/cover.jpg?v=${b.v}" alt="${b.title}" loading="lazy"></div>
             <div class="res-name">${b.title}</div>
             <div class="res-meta">${b.meta}</div>
         </div>`).join('');
@@ -548,18 +549,20 @@
     let book = null, names = [], spreads = [], cur = 0, single = false, lightbox = null;
 
     function pageName(i) { return names[i]; }
-    function label(n) { return n === 'cover' ? '封面' : n === 'back' ? '封底' : String(parseInt(n, 10)); }
+    function src(dir, i) { return `${R2}${book.id}/${dir}/${typeof i === 'number' ? names[i] : i}.jpg?v=${book.v}`; }
+    function label(n) { return n === 'cover' ? '封面' : n === 'back' ? '封底' : n === '000' ? '扉页' : String(parseInt(n, 10)); }
 
-    // 日式右开本（看页码位置：奇数页在左、偶数页在右）：封面、第 1 页各单独，之后 (2,3)(4,5)… 偶数页在右，最后封底单独
+    // 日式右开本（看页码位置：奇数页在左、偶数页在右）：封面单独，之后偶数页和下一页成一对，偶数页在右；
+    // 有 0 页扉页时是 (0,1)(2,3)…，没有时第 1 页单独；落单的页和封底单独
     function buildSpreads() {
         spreads = [];
         if (single) { names.forEach((_, i) => spreads.push([i])); return; }
         spreads.push([0]);
-        spreads.push([1]);
-        let i = 2;
         const last = names.length - 1;
+        let i = 1;
         while (i < last) {
-            if (i + 1 < last) { spreads.push([i, i + 1]); i += 2; } else { spreads.push([i]); i += 1; }
+            const p = parseInt(names[i], 10);
+            if (p % 2 === 0 && i + 1 < last) { spreads.push([i, i + 1]); i += 2; } else { spreads.push([i]); i += 1; }
         }
         spreads.push([last]);
     }
@@ -582,7 +585,7 @@
         const order = sp.length === 2 ? [sp[1], sp[0]] : sp;
         pagesEl.className = 'rd-pages' + (sp.length === 2 ? ' spread' : '');
         pagesEl.innerHTML = order.map(i =>
-            `<img src="${R2}${book.id}/web/${pageName(i)}.jpg" data-idx="${i}" style="width:${w}px;height:${h}px" alt="${label(pageName(i))}">`).join('');
+            `<img src="${src('web', i)}" data-idx="${i}" style="width:${w}px;height:${h}px" alt="${label(pageName(i))}">`).join('');
         const ls = sp.map(i => label(pageName(i)));
         $('rd-count').textContent = (ls.length === 2 ? ls[0] + '–' + ls[1] : ls[0]) + ' / ' + book.pages;
         slider.max = spreads.length - 1;
@@ -591,7 +594,7 @@
         $('rd-right').disabled = cur <= 0;
         // 预载前后两跨页
         [cur + 1, cur + 2, cur - 1].forEach(k => {
-            if (spreads[k]) spreads[k].forEach(i => { const im = new Image(); im.src = `${R2}${book.id}/web/${pageName(i)}.jpg`; });
+            if (spreads[k]) spreads[k].forEach(i => { const im = new Image(); im.src = src('web', i); });
         });
     }
 
@@ -610,7 +613,7 @@
     function openBook(i, startIdx = 0) {
         book = books[i];
         names = ['cover'];
-        for (let p = 1; p <= book.pages; p++) names.push(String(p).padStart(3, '0'));
+        for (let p = book.start ?? 1; p <= book.pages; p++) names.push(String(p).padStart(3, '0'));
         names.push('back');
         spreads = [];
         setMode(startIdx);
@@ -666,10 +669,10 @@
         if (!img) return;
         const start = +img.dataset.idx;
         const ds = names.map(n => ({
-            src: `${R2}${book.id}/full/${n}.jpg`,
-            msrc: `${R2}${book.id}/web/${n}.jpg`,
+            src: src('full', n),
+            msrc: src('web', n),
             w: 2400, h: book.sizes[n] || book.h,
-            description: book.title + ' · ' + (n === 'cover' || n === 'back' ? label(n) : '第 ' + label(n) + ' 页')
+            description: book.title + ' · ' + (n === 'cover' || n === 'back' || n === '000' ? label(n) : '第 ' + label(n) + ' 页')
         }));
         if (lightbox) lightbox.destroy();
         lightbox = new PhotoSwipeLightbox({
