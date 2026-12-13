@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7Bit.thumb%7D">
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7Bsrc(">
 <meta property="article:published_time" content="2026-12-11T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T22:28:13.433Z">
+<meta property="article:modified_time" content="2026-12-13T22:44:42.372Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fortune-arterial.com/resources/$%7BcoverSrc(b)%7D">
@@ -543,22 +543,32 @@
         pointer-events: none; transition: background 0.2s;
     }
     .res-book:hover .res-play { background: rgba(251, 114, 153, 0.9); }
-    #vplayer {
-        position: fixed; inset: 0; z-index: 1000000; display: none; flex-direction: column; align-items: center; justify-content: center;
-        gap: 12px; padding: 20px; background: rgba(10, 12, 18, 0.88);
+    /* 下拉抽屉：插在被点卡片那一行的后面，占满整行 */
+    #vplayer { display: none; }
+    .res-grid > #vplayer { grid-column: 1 / -1; display: block; margin-top: -26px; transition: margin-top 0.35s ease; }
+    #vplayer.open { margin-top: 0; }
+    .vp-inner {
+        overflow: hidden; max-height: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px;
+        background: rgba(10, 12, 18, 0.92); border-radius: 10px; padding: 0 16px; transition: max-height 0.35s ease, padding 0.35s ease;
     }
-    #vplayer.open { display: flex; }
-    .vp-close { position: absolute; top: 6px; right: 12px; background: none; border: none; color: #e5e7eb; font-size: 1.8rem; cursor: pointer; padding: 4px 8px; }
-    .vp-title { color: #e5e7eb; font-size: 0.98rem; text-align: center; }
-    .vp-frame { width: min(1100px, 94vw, (100vh - 190px) * 16 / 9); aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+    #vplayer.open .vp-inner { max-height: 1400px; padding: 14px 16px 16px; }
+    .vp-close { position: absolute; top: 4px; right: 8px; background: none; border: none; color: #e5e7eb; font-size: 1.6rem; cursor: pointer; padding: 2px 8px; }
+    .vp-title { color: #e5e7eb; font-size: 0.98rem; text-align: center; padding: 0 30px; }
+    /* 上面播放器，下面分 P */
+    .vp-frame { width: min(960px, 100%); aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
     .vp-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .vp-parts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: min(1100px, 94vw); }
+    .vp-parts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 960px; }
     .vp-parts button {
         padding: 4px 12px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.3); background: transparent;
         color: #e5e7eb; font-size: 0.82rem; cursor: pointer;
     }
-    .vp-parts button.on, .vp-parts button:hover { background: #fb7299; border-color: #fb7299; color: #fff; }
-    .vp-link { color: #9ca3af; font-size: 0.8rem; }
+    .vp-parts button:hover { background: rgba(255, 255, 255, 0.12); }
+    .vp-parts button.on { background: #fb7299; border-color: #fb7299; color: #fff; }
+    /* 广播剧标题第一行不换行：卡片窄时字号跟着卡片宽度缩小 */
+    .res-book { container-type: inline-size; }
+    .res-name .no-wrap { white-space: nowrap; font-size: min(0.95rem, 6.1cqi); }
+    .res-book.playing .res-cover { outline: 3px solid #fb7299; outline-offset: 3px; }
+    .vp-link { color: #9ca3af; font-size: 0.8rem; text-align: center; }
     .vp-link:hover { color: #fb7299; }
     @media (max-width: 768px) {
         .gal-grid { grid-template-columns: repeat(2, 1fr); }
@@ -577,11 +587,13 @@
 </div>
 
 <div id="vplayer" data-no-i18n>
-    <button class="vp-close" id="vp-close" title="关闭（Esc）">×</button>
+<div class="vp-inner">
+    <button class="vp-close" id="vp-close" title="收起">×</button>
     <div class="vp-title" id="vp-title"></div>
     <div class="vp-frame" id="vp-frame"></div>
     <div class="vp-parts" id="vp-parts"></div>
     <a class="vp-link" id="vp-link" target="_blank" rel="noopener">在 B 站观看（高清、弹幕）↗</a>
+</div>
 </div>
 
 <div class="res-grid" id="res-grid"></div>
@@ -633,12 +645,42 @@
             title: 'Fortune Arterial', vol: 'Fun Fan Book', meta: '電撃姫 · 37 页',
             cover: 'https://img.fortune-arterial.com/settei/funfanbook/thumb/cover.jpg', v: 1
         },
+        // 公开图库：图片清单放在 source/resources/settei/<id>.json（{base, items:[{n,w,h}]}），图片在 R2 settei/<id>/{thumb,full}/
+        {
+            id: 'chronicle', category: 'settei', type: 'gallery', data: '/resources/settei/chronicle.json',
+            title: 'FORTUNE ARTERIAL', vol: 'オフィシャル設定集 CHRONICLE', meta: 'オーガスト · 115 页',
+            cover: 'https://img.fortune-arterial.com/settei/chronicle/thumb/cover.jpg', v: 1
+        },
         // B 站视频（type: 'video'）：封面直接用 B 站的图（不带 referrer），parts 是分 P 标题，点开在页内播放
         {
             id: 'drama-1', category: 'drama', type: 'video', bvid: 'BV1x3NkePEgF',
             title: 'Fortune Arterial角色广播剧【1】', vol: '千堂瑛里华', meta: '熟肉 · 8P · 70 分钟',
             cover: 'https://i2.hdslb.com/bfs/archive/4b4fd19ed9b9d54ca7bd88cd0edeea88d249ba02.jpg',
             parts: ['01. 悲伤的预感', '02. 两个人的距离', '03. 最重要的东西', '04. 忙啊忙', '05. 文化祭', '06. 最后的舞台', '07. 和你一起的未来', '08. 修智馆学院出差学生会第一回']
+        },
+        {
+            id: 'drama-2', category: 'drama', type: 'video', bvid: 'BV1kzwoe8Efx',
+            title: 'Fortune Arterial角色广播剧【2】', vol: '东仪白', meta: '熟肉 · 8P · 68 分钟',
+            cover: 'https://i0.hdslb.com/bfs/archive/6e83bd8142aaf91a64258aa2b54c36033aeb883e.jpg',
+            parts: ['01. 直言不讳', '02. 她说要好好宣传才行', '03. 兔子和制服', '04. 难以言表', '05. 风暴中', '06. 雨后', '07. 投票日', '08. 修智馆学院出差学生会第二回']
+        },
+        {
+            id: 'drama-3', category: 'drama', type: 'video', bvid: 'BV11i9zYFEPJ',
+            title: 'Fortune Arterial角色广播剧【3】', vol: '红濑桐叶', meta: '熟肉 · 8P · 69 分钟',
+            cover: 'https://i0.hdslb.com/bfs/archive/c92258deb8d946f334d87ed89f4f1a711f727348.jpg',
+            parts: ['01. 余晖', '02. 往事', '03. 相遇', '04. 友人', '05. 变天', '06. 血缘', '07. 天高', '08. 修智馆学院出差学生会第三回']
+        },
+        {
+            id: 'drama-4', category: 'drama', type: 'video', bvid: 'BV1MaoUYvEwm',
+            title: 'Fortune Arterial角色广播剧【4】', vol: '悠木奏', meta: '熟肉 · 8P · 67 分钟',
+            cover: 'https://i2.hdslb.com/bfs/archive/1a58e944a9c2f213eff07e086c06ec52954714cb.jpg',
+            parts: ['01. 爱操心的姐姐', '02. 隐形守护者', '03. 她要认真了', '04. 星空与杯面', '05. 擦肩而过', '06. 心意传达', '07. 圣夜', '08. 修智馆学院出差学生会第四回']
+        },
+        {
+            id: 'drama-5', category: 'drama', type: 'video', bvid: 'BV1FqVdzkEEE',
+            title: 'Fortune Arterial角色广播剧【5】', vol: '悠木阳菜', meta: '熟肉 · 8P · 76 分钟',
+            cover: 'https://i1.hdslb.com/bfs/archive/41c0944d12191869c475a345fa575b522958e3af.jpg',
+            parts: ['01. 叹息', '02. 微笑的理由', '03. 恋爱不等人', '04. 怦然心动', '05. 公平竞争', '06. 喧闹的周日', '07. 日后再见樱花时', '08. 修智馆学院出差学生会第五回']
         }
     ];
 
@@ -647,7 +689,7 @@
     grid.innerHTML = books.map((b, i) => `
         <div class="res-book" data-category="${b.category}" data-i="${i}">
             <div class="res-cover${b.type === 'video' ? ' wide' : ''}">${b.locked ? '<span class="res-lock-badge">🔒</span>' : ''}${b.type === 'video' ? '<span class="res-play">▶</span>' : ''}<img src="${coverSrc(b)}" alt="${b.title} ${b.vol}" loading="lazy" referrerpolicy="no-referrer"></div>
-            <div class="res-name">${b.title}<br>${b.vol}</div>
+            <div class="res-name">${b.type === 'video' ? `<span class="no-wrap">${b.title}</span>` : b.title}<br>${b.vol}</div>
             <div class="res-meta">${b.meta}</div>
         </div>`).join('');
 
@@ -695,6 +737,10 @@
         okBtn.disabled = false;
     });
     async function openLocked(b) {
+        if (!b.locked) {
+            if (!b._data) b._data = await (await fetch(b.data + '?v=' + b.v)).json();
+            return showGallery(b, b._data);
+        }
         let pw = null; try { pw = sessionStorage.getItem(PW_KEY); } catch (x) {}
         if (pw) { try { return showGallery(b, await decryptBook(b.id, pw)); } catch (x) {} }
         askPassword(b);
@@ -848,30 +894,46 @@
 
     // ---------- B 站视频播放 ----------
     const vp = $('vplayer');
-    document.body.appendChild(vp);
+    let vpBook = null;
     function playPart(b, p) {
         $('vp-frame').innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${b.bvid}&p=${p}&autoplay=0&high_quality=1&danmaku=0" allowfullscreen allow="fullscreen; autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation" referrerpolicy="no-referrer"></iframe>`;
         $('vp-title').textContent = b.title + ' ' + b.vol + (b.parts && b.parts.length > 1 ? ' · ' + b.parts[p - 1] : '');
         $('vp-link').href = `https://www.bilibili.com/video/${b.bvid}/?p=${p}`;
         document.querySelectorAll('#vp-parts button').forEach((x, k) => x.classList.toggle('on', k === p - 1));
     }
+    // 下拉抽屉：放在被点卡片那一行最后一张卡的后面；再点同一张卡收起
     function openVideo(b) {
+        if (vpBook === b && vp.classList.contains('open')) return closeVideo();
+        const card = grid.querySelector(`.res-book[data-i="${books.indexOf(b)}"]`);
+        const row = [...grid.querySelectorAll('.res-book:not(.hide)')].filter(c => c.offsetTop === card.offsetTop);
+        const wasOpen = vp.classList.contains('open') && vp.previousElementSibling === row[row.length - 1];
+        grid.querySelectorAll('.res-book.playing').forEach(c => c.classList.remove('playing'));
+        card.classList.add('playing');
+        if (!wasOpen) { vp.classList.remove('open'); row[row.length - 1].after(vp); }
+        vpBook = b;
         const parts = b.parts || [];
         $('vp-parts').innerHTML = parts.length > 1 ? parts.map((t, k) => `<button data-p="${k + 1}">${t}</button>`).join('') : '';
         $('vp-parts').onclick = e => { const x = e.target.closest('button'); if (x) playPart(b, +x.dataset.p); };
         playPart(b, 1);
+        void vp.offsetHeight; // 先按收起状态排版一次，再加 open 才有展开动画
         vp.classList.add('open');
-        document.body.classList.add('reader-open');
+        setTimeout(() => { const r = vp.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 380);
         if (location.hash !== '#' + b.id) history.replaceState(null, '', '#' + b.id);
     }
     function closeVideo() {
-        vp.classList.remove('open'); $('vp-frame').innerHTML = '';
-        document.body.classList.remove('reader-open');
+        vp.classList.remove('open'); vpBook = null;
+        grid.querySelectorAll('.res-book.playing').forEach(c => c.classList.remove('playing'));
+        setTimeout(() => { if (!vp.classList.contains('open')) $('vp-frame').innerHTML = ''; }, 380);
         history.replaceState(null, '', location.pathname);
     }
     $('vp-close').onclick = closeVideo;
-    vp.addEventListener('click', e => { if (e.target === vp) closeVideo(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && vp.classList.contains('open')) closeVideo(); });
+    // 换分类时收起；窗口变宽变窄后，抽屉要挪到新的行尾
+    document.querySelectorAll('.res-tab').forEach(btn => btn.addEventListener('click', () => { if (vpBook) closeVideo(); }));
+    let vpResize; window.addEventListener('resize', () => { clearTimeout(vpResize); vpResize = setTimeout(() => {
+        if (!vpBook) return; const card = grid.querySelector('.res-book.playing'); if (!card) return;
+        const row = [...grid.querySelectorAll('.res-book:not(.hide)')].filter(c => c.offsetTop === card.offsetTop);
+        if (vp.previousElementSibling !== row[row.length - 1]) row[row.length - 1].after(vp);
+    }, 200); });
     $('rd-close').onclick = closeBook;
     $('rd-left').onclick = () => go(cur + 1);
     $('rd-right').onclick = () => go(cur - 1);
