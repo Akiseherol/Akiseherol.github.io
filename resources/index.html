@@ -29,7 +29,7 @@
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7Bsrc(">
 <meta property="article:published_time" content="2026-12-11T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-11T15:39:01.511Z">
+<meta property="article:modified_time" content="2026-12-13T21:58:24.802Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
@@ -520,11 +520,18 @@
     // 新加一本：图片放 R2 comic/<id>/web|full|thumb，web 宽 1200、full 宽 2400，页名 cover、001…、back
     // h 是 full 图（2400 宽）的高度，sizes 里只写和默认不同的页；start 是第一页的页码（有 0 页扉页就写 0）；
     // 换过图就把 v 加 1，让浏览器重新下载（图片网址会带上 ?v=）
+    // 等高的书（各页宽度不同）：web 高 1700、full 高 2500，写 H: 2500 和 ws（按 cover、001… 顺序的 full 宽度）；没有封底写 back: false
     const books = [
         {
             id: 'magicu4koma-1', category: 'comic',
             title: 'Fortune Arterial四格漫画集', vol: '第一卷', meta: '汉化 · 112 页',
             pages: 112, start: 0, v: 3, h: 3429, sizes: { cover: 3374, back: 3408 }
+        },
+        {
+            id: 'eustia-anthology', category: 'comic',
+            title: '秽翼的尤斯蒂娅', vol: '漫画精选集', meta: '汉化 · 69 页',
+            pages: 69, start: 1, v: 2, back: false, H: 2500,
+            ws: [1764, 1038, 1746, 1710, 1730, 1727, 1702, 1682, 1729, 1734, 1743, 1766, 1770, 1767, 1769, 1767, 1759, 1766, 1745, 1766, 1767, 1766, 1765, 1768, 1756, 1732, 1769, 1757, 1755, 1765, 1770, 1757, 1751, 1761, 1768, 1761, 1755, 1743, 1724, 1738, 1746, 1736, 1771, 1767, 1771, 1768, 1774, 1764, 1769, 1742, 1755, 1756, 1756, 1746, 1726, 1737, 1766, 1772, 1766, 1765, 1771, 1741, 1740, 1741, 1757, 1765, 1701, 1742, 1771, 1742]
         }
     ];
 
@@ -551,6 +558,8 @@
     function pageName(i) { return names[i]; }
     function src(dir, i) { return `${R2}${book.id}/${dir}/${typeof i === 'number' ? names[i] : i}.jpg?v=${book.v}`; }
     function label(n) { return n === 'cover' ? '封面' : n === 'back' ? '封底' : n === '000' ? '扉页' : String(parseInt(n, 10)); }
+    // 第 i 页 full 图的宽、高
+    function dims(i) { return book.ws ? { w: book.ws[i], h: book.H } : { w: 2400, h: book.sizes[names[i]] || book.h }; }
 
     // 日式右开本（看页码位置：奇数页在左、偶数页在右）：封面单独，之后偶数页和下一页成一对，偶数页在右；
     // 有 0 页扉页时是 (0,1)(2,3)…，没有时第 1 页单独；落单的页和封底单独
@@ -559,33 +568,36 @@
         if (single) { names.forEach((_, i) => spreads.push([i])); return; }
         spreads.push([0]);
         const last = names.length - 1;
+        const end = names[last] === 'back' ? last : names.length; // 有封底时封底单独
         let i = 1;
-        while (i < last) {
+        while (i < end) {
             const p = parseInt(names[i], 10);
-            if (p % 2 === 0 && i + 1 < last) { spreads.push([i, i + 1]); i += 2; } else { spreads.push([i]); i += 1; }
+            if (p % 2 === 0 && i + 1 < end) { spreads.push([i, i + 1]); i += 2; } else { spreads.push([i]); i += 1; }
         }
-        spreads.push([last]);
+        if (end === last) spreads.push([last]);
     }
 
+    // 以高度为准：同一跨页的两页等高，宽度按各自比例
     function fitSize() {
         const vw = window.innerWidth, vh = window.innerHeight;
         const navSpace = vw <= 768 ? 90 : 150;
         const maxH = vh - 56 - 56 - 28;
-        const n = spreads[cur].length;
-        const ratio = 2400 / book.h;
-        let h = maxH, w = h * ratio;
-        if (w * n > vw - navSpace) { w = (vw - navSpace) / n; h = w / ratio; }
-        return { w: Math.floor(w), h: Math.floor(h) };
+        const ratios = spreads[cur].map(i => { const d = dims(i); return d.w / d.h; });
+        const sum = ratios.reduce((a, b) => a + b, 0);
+        let h = maxH;
+        if (h * sum > vw - navSpace) h = (vw - navSpace) / sum;
+        return { h: Math.floor(h), ratios };
     }
 
     function render() {
         const sp = spreads[cur];
-        const { w, h } = fitSize();
+        const { h, ratios } = fitSize();
+        const wOf = i => Math.floor(h * ratios[sp.indexOf(i)]);
         // 右开本：右边是先读的页，所以 DOM 里先放后一页
         const order = sp.length === 2 ? [sp[1], sp[0]] : sp;
         pagesEl.className = 'rd-pages' + (sp.length === 2 ? ' spread' : '');
         pagesEl.innerHTML = order.map(i =>
-            `<img src="${src('web', i)}" data-idx="${i}" style="width:${w}px;height:${h}px" alt="${label(pageName(i))}">`).join('');
+            `<img src="${src('web', i)}" data-idx="${i}" style="width:${wOf(i)}px;height:${h}px" alt="${label(pageName(i))}">`).join('');
         const ls = sp.map(i => label(pageName(i)));
         $('rd-count').textContent = (ls.length === 2 ? ls[0] + '–' + ls[1] : ls[0]) + ' / ' + book.pages;
         slider.max = spreads.length - 1;
@@ -614,7 +626,7 @@
         book = books[i];
         names = ['cover'];
         for (let p = book.start ?? 1; p <= book.pages; p++) names.push(String(p).padStart(3, '0'));
-        names.push('back');
+        if (book.back !== false) names.push('back');
         spreads = [];
         setMode(startIdx);
         $('rd-title').textContent = book.title + ' ' + book.vol;
@@ -668,10 +680,10 @@
         const img = e.target.closest('img');
         if (!img) return;
         const start = +img.dataset.idx;
-        const ds = names.map(n => ({
+        const ds = names.map((n, i) => ({
             src: src('full', n),
             msrc: src('web', n),
-            w: 2400, h: book.sizes[n] || book.h,
+            ...dims(i),
             description: book.title + ' ' + book.vol + ' · ' + (n === 'cover' || n === 'back' || n === '000' ? label(n) : '第 ' + label(n) + ' 页')
         }));
         if (lightbox) lightbox.destroy();
