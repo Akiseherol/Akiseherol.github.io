@@ -19,17 +19,17 @@
   <meta name="author" content="Akiseherol">
   <meta name="keywords" content="">
   
-    <meta name="description" content="#board { margin-top: -2rem !important; padding-top: 25px !important; }     .pswp { z-index: 1000010 !important; }     .pswp__img { object-fit: contain !important; }     .pswp__custom-caption {">
+    <meta name="description" content="#board { margin-top: -2rem !important; padding-top: 25px !important; }     &#x2F;* 分类 Tab（同图库） *&#x2F;     .res-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; flex-wrap: wra">
 <meta property="og:type" content="website">
 <meta property="og:title" content="资源">
 <meta property="og:url" content="https://fortune-arterial.com/resources/index.html">
 <meta property="og:site_name" content="Fortune Arterial收藏馆">
-<meta property="og:description" content="#board { margin-top: -2rem !important; padding-top: 25px !important; }     .pswp { z-index: 1000010 !important; }     .pswp__img { object-fit: contain !important; }     .pswp__custom-caption {">
+<meta property="og:description" content="#board { margin-top: -2rem !important; padding-top: 25px !important; }     &#x2F;* 分类 Tab（同图库） *&#x2F;     .res-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; flex-wrap: wra">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
 <meta property="og:image" content="https://fortune-arterial.com/resources/$%7Bsrc(">
 <meta property="article:published_time" content="2026-12-11T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T21:58:24.802Z">
+<meta property="article:modified_time" content="2026-12-13T22:09:44.078Z">
 <meta property="article:author" content="Akiseherol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fortune-arterial.com/resources/$%7BR2%7D$%7Bb.id%7D/thumb/cover.jpg?v=${b.v}">
@@ -411,18 +411,8 @@
                 
 
 <article class="page-content">
-  <link rel="stylesheet" href="/lib/photoswipe/5.3.7/photoswipe.min.css">
-
-<style>
+  <style>
     #board { margin-top: -2rem !important; padding-top: 25px !important; }
-    .pswp { z-index: 1000010 !important; }
-    .pswp__img { object-fit: contain !important; }
-    .pswp__custom-caption {
-        background: rgba(15, 23, 42, 0.82); color: #f8fafc; font-size: 0.92rem;
-        padding: 6px 18px; border-radius: 12px; position: absolute; left: 50%; bottom: 25px;
-        transform: translateX(-50%); pointer-events: none; white-space: nowrap;
-        border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    }
     /* 分类 Tab（同图库） */
     .res-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
     .res-tab {
@@ -450,17 +440,16 @@
     /* 阅览模式 */
     #reader {
         position: fixed; inset: 0; z-index: 1000000; display: none; flex-direction: column;
-        align-items: center; justify-content: center; user-select: none;
+        align-items: center; justify-content: center; user-select: none; padding: 6px 0 40px;
         background: radial-gradient(ellipse at center, #2b2f3a 0%, #12141a 75%);
     }
     #reader.open { display: flex; }
     body.reader-open { overflow: hidden; }
     body.reader-open #navbar { z-index: 1 !important; }
-    .rd-top {
-        position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center;
-        justify-content: space-between; padding: 0 18px; color: #e5e7eb; font-size: 0.95rem;
+    .rd-close {
+        position: absolute; top: 6px; right: 12px; z-index: 2; background: none; border: none; color: #e5e7eb;
+        font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 4px 8px;
     }
-    .rd-close { background: none; border: none; color: #e5e7eb; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
     .rd-close:hover { color: #fff; }
     .rd-book { /* 书框 */
         position: relative; display: flex; padding: 14px; border-radius: 10px;
@@ -468,7 +457,7 @@
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.12), inset 0 0 18px rgba(0, 0, 0, 0.45);
     }
     .rd-pages { position: relative; display: flex; background: #fdfcf8; box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
-    .rd-pages img { display: block; cursor: zoom-in; background: #fdfcf8; }
+    .rd-pages img { display: block; background: #fdfcf8; }
     .rd-pages.spread::after { /* 中缝阴影 */
         content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; transform: translateX(-50%);
         pointer-events: none;
@@ -484,7 +473,7 @@
     .rd-nav.left { left: 14px; }
     .rd-nav.right { right: 14px; }
     .rd-bottom {
-        position: absolute; bottom: 0; left: 0; right: 0; height: 56px; display: flex; align-items: center;
+        position: absolute; bottom: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center;
         justify-content: center; gap: 16px; color: #cbd5e1; font-size: 0.88rem;
     }
     .rd-bottom input[type=range] { width: min(420px, 50vw); direction: rtl; accent-color: #9ca3af; }
@@ -505,17 +494,14 @@
 <div class="res-grid" id="res-grid"></div>
 
 <div id="reader" data-no-i18n>
-    <div class="rd-top"><span id="rd-title"></span><button class="rd-close" id="rd-close" title="关闭（Esc）">×</button></div>
+    <button class="rd-close" id="rd-close" title="关闭（Esc）">×</button>
     <button class="rd-nav left" id="rd-left" title="下一页（←）">‹</button>
     <div class="rd-book"><div class="rd-pages" id="rd-pages"></div></div>
     <button class="rd-nav right" id="rd-right" title="上一页（→）">›</button>
-    <div class="rd-bottom"><span id="rd-count"></span><input type="range" id="rd-slider" min="0" value="0"><span class="rd-hint">← → 翻页 · 点击图片放大</span></div>
+    <div class="rd-bottom"><span id="rd-count"></span><input type="range" id="rd-slider" min="0" value="0"><span class="rd-hint">← → 翻页</span></div>
 </div>
 
 <script type="module">
-    import PhotoSwipeLightbox from '/lib/photoswipe/5.3.7/photoswipe-lightbox.esm.min.js';
-    import PhotoSwipe from '/lib/photoswipe/5.3.7/photoswipe.esm.min.js';
-
     const R2 = 'https://img.fortune-arterial.com/comic/';
     // 新加一本：图片放 R2 comic/<id>/web|full|thumb，web 宽 1200、full 宽 2400，页名 cover、001…、back
     // h 是 full 图（2400 宽）的高度，sizes 里只写和默认不同的页；start 是第一页的页码（有 0 页扉页就写 0）；
@@ -553,7 +539,7 @@
     const $ = id => document.getElementById(id);
     const reader = $('reader'), pagesEl = $('rd-pages'), slider = $('rd-slider');
     document.body.appendChild(reader); // 移出 #board，避免被导航栏盖住
-    let book = null, names = [], spreads = [], cur = 0, single = false, lightbox = null;
+    let book = null, names = [], spreads = [], cur = 0, single = false;
 
     function pageName(i) { return names[i]; }
     function src(dir, i) { return `${R2}${book.id}/${dir}/${typeof i === 'number' ? names[i] : i}.jpg?v=${book.v}`; }
@@ -580,8 +566,9 @@
     // 以高度为准：同一跨页的两页等高，宽度按各自比例
     function fitSize() {
         const vw = window.innerWidth, vh = window.innerHeight;
-        const navSpace = vw <= 768 ? 90 : 150;
-        const maxH = vh - 56 - 56 - 28;
+        const navSpace = vw <= 768 ? 90 : 140;
+        const pad = vw <= 768 ? 16 : 28; // 书框内边距
+        const maxH = vh - 6 - 40 - pad - 4;
         const ratios = spreads[cur].map(i => { const d = dims(i); return d.w / d.h; });
         const sum = ratios.reduce((a, b) => a + b, 0);
         let h = maxH;
@@ -629,7 +616,6 @@
         if (book.back !== false) names.push('back');
         spreads = [];
         setMode(startIdx);
-        $('rd-title').textContent = book.title + ' ' + book.vol;
         reader.classList.add('open');
         document.body.classList.add('reader-open');
         if (location.hash !== '#' + book.id) history.replaceState(null, '', '#' + book.id);
@@ -653,8 +639,7 @@
     reader.addEventListener('click', e => { if (e.target === reader) closeBook(); });
 
     document.addEventListener('keydown', e => {
-        // 放大层还在（含关闭动画）时不处理，免得 Esc 把阅览一起关掉
-        if (!reader.classList.contains('open') || document.querySelector('.pswp')) return;
+        if (!reader.classList.contains('open')) return;
         if (e.key === 'ArrowLeft') { go(cur + 1); e.preventDefault(); }
         else if (e.key === 'ArrowRight') { go(cur - 1); e.preventDefault(); }
         else if (e.key === 'Escape') closeBook();
@@ -673,42 +658,6 @@
         if (!reader.classList.contains('open')) return;
         setMode(spreads[cur][0]);
         render();
-    });
-
-    // 点击图片放大（同图库，PhotoSwipe）
-    pagesEl.addEventListener('click', e => {
-        const img = e.target.closest('img');
-        if (!img) return;
-        const start = +img.dataset.idx;
-        const ds = names.map((n, i) => ({
-            src: src('full', n),
-            msrc: src('web', n),
-            ...dims(i),
-            description: book.title + ' ' + book.vol + ' · ' + (n === 'cover' || n === 'back' || n === '000' ? label(n) : '第 ' + label(n) + ' 页')
-        }));
-        if (lightbox) lightbox.destroy();
-        lightbox = new PhotoSwipeLightbox({
-            dataSource: ds, pswpModule: PhotoSwipe, thumbEl: () => null,
-            imageClickAction: 'close', tapAction: 'close', doubleTapAction: 'close',
-            paddingFn: vs => ({ top: vs.y * 0.04, bottom: vs.y * 0.09, left: vs.x * 0.04, right: vs.x * 0.04 })
-        });
-        lightbox.on('uiRegister', () => {
-            lightbox.pswp.ui.registerElement({
-                name: 'custom-caption', order: 9, isButton: false, appendTo: 'root', html: '',
-                onInit: (el, pswp) => {
-                    el.className = 'pswp__custom-caption';
-                    pswp.on('change', () => { el.textContent = pswp.currSlide.data.description; });
-                }
-            });
-        });
-        lightbox.on('open', () => document.body.classList.add('pswp-open'));
-        lightbox.on('close', () => {
-            document.body.classList.remove('pswp-open');
-            const k = spreadOf(lightbox.pswp.currIndex);
-            if (k >= 0) go(k);
-        });
-        lightbox.init();
-        lightbox.loadAndOpen(start);
     });
 
     // 带 #<id> 打开时直接进入阅览
